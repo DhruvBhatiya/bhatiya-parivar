@@ -1,0 +1,244 @@
+{
+  "videos": [
+    {
+      "youtubeId": "w0pI_ynJqE4",
+      "title": "Navratri Ras-Garba Mahotsav",
+      "description": "Divine cultural Ras-Garba devotion celebrating Shree Jagadamba with Bhatiya Parivar community.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/w0pI_ynJqE4/hqdefault.jpg",
+      "publishedAt": "2026-10-29T11:40:52.856Z",
+      "duration": "HD Video",
+      "viewCount": "1.2K",
+      "channelTitle": "Bhatiya Parivar",
+      "privacyStatus": "public",
+      "tags": [
+        "Navratri",
+        "Culture",
+        "Garba",
+        "Bhatiya Parivar"
+      ],
+      "id": "vid-1793274052857-k8ee8"
+    }
+  ],
+  "photos": [
+    {
+      "title": "test",
+      "description": "",
+      "url": "/api/drive/file/1A_gCB11nqJU_etsfyAaaVdvbrvloJr3N",
+      "category": "Landscape",
+      "fileSize": "0.0 MB",
+      "tags": [],
+      "driveFileId": "1A_gCB11nqJU_etsfyAaaVdvbrvloJr3N",
+      "driveWebViewLink": "https://drive.google.com/file/d/1A_gCB11nqJU_etsfyAaaVdvbrvloJr3N/view?usp=drivesdk",
+      "storageProvider": "google-drive",
+      "id": "photo-1793870751877-ldjgp",
+      "createdAt": "2026-11-05T09:25:51.877Z"
+    },
+    {
+      "id": "photo-1",
+      "title": "Community Gathering & Cultural Evening",
+      "description": "Grand cultural evening celebrated by Bhatiya Parivar members in traditional attire.",
+      "url": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
+      "category": "Culture",
+      "createdAt": "2026-01-18T10:00:00Z",
+      "fileSize": "2.4 MB",
+      "tags": [
+        "Culture",
+        "Sammelan",
+        "Parivar"
+      ]
+    },
+    {
+      "id": "photo-2",
+      "title": "Auspicious Diya Vandana",
+      "description": "Ceremonial lighting of the lamp representing prosperity and togetherness.",
+      "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=85",
+      "category": "Devotion",
+      "createdAt": "2026-01-15T18:30:00Z",
+      "fileSize": "3.1 MB",
+      "tags": [
+        "Diya",
+        "Tradition",
+        "Vandana"
+      ]
+    },
+    {
+      "id": "photo-3",
+      "title": "Felicitation of Community Scholars",
+      "description": "Honoring young academic achievers and scholars of Bhatiya Parivar.",
+      "url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85",
+      "category": "Youth",
+      "createdAt": "2025-11-20T14:10:00Z",
+      "fileSize": "1.9 MB",
+      "tags": [
+        "Education",
+        "Youth",
+        "Felicitation"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1793872042510-ngij1",
+      "title": "my test event",
+      "slug": "my-test-event",
+      "description": "",
+      "eventDate": "2026-01-01",
+      "location": "",
+      "coverImage": "",
+      "googleDriveFolderId": "1z-UlELqhAjcmiunSr_QI1ebvOiM0_08d",
+      "status": "published",
+      "category": "Cultural",
+      "createdAt": "2026-11-05T09:47:22.510Z",
+      "updatedAt": "2026-11-05T09:47:22.510Z"
+    },
+    {
+      "id": "event-1793455899545-nepxs",
+      "title": "Sarad Poonam Rash Garba At Sadhi Mata temple 2026",
+      "slug": "sarad-poonam-rash-garba-at-sadhi-mata-temple-2026",
+      "description": "This is the test description",
+      "eventDate": "2026-10-26",
+      "location": "Sadhi Mata temple 2026",
+      "coverImage": "",
+      "googleDriveFolderId": "",
+      "status": "published",
+      "category": "Festival",
+      "createdAt": "2026-10-31T14:11:39.545Z",
+      "updatedAt": "2026-10-31T14:11:39.545Z"
+    },
+    {
+      "id": "event-sneh-milan-2026",
+      "title": "Bhatiya Parivar Annual Sneh Milan & Sammelan 2026",
+      "slug": "bhatiya-parivar-annual-sneh-milan-2026",
+      "description": "A grand celebration of community solidarity, cultural heritage, and family togetherness. Gathering generations of Bhatiya families with felicitation of achievers, traditional cultural dance performances, and an auspicious grand dinner.",
+      "eventDate": "2026-01-18",
+      "location": "Bhatiya Community Hall, Rajkot, Gujarat",
+      "coverImage": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+      "googleDriveFolderId": "",
+      "status": "published",
+      "category": "Sammelan",
+      "createdAt": "2026-01-19T10:00:00Z",
+      "updatedAt": "2026-01-19T10:00:00Z"
+    },
+    {
+      "id": "event-navratri-2025",
+      "title": "Navratri Ras-Garba Mahotsav & Vandana 2025",
+      "slug": "navratri-ras-garba-mahotsav-2025",
+      "description": "Divine evenings of devotion, traditional Raas-Garba, rhythmic beats of dhol, and vibrant traditional chaniya cholis. The Bhatiya Parivar celebrated Maa Jagadamba worship with immense zeal and collective prayers.",
+      "eventDate": "2025-10-04",
+      "location": "Heritage Cultural Grounds, Jamnagar, Gujarat",
+      "coverImage": "https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?auto=format&fit=crop&w=1200&q=80",
+      "googleDriveFolderId": "",
+      "status": "published",
+      "category": "Festival",
+      "createdAt": "2025-10-05T09:00:00Z",
+      "updatedAt": "2025-10-05T09:00:00Z"
+    }
+  ],
+  "eventMedia": [
+    {
+      "id": "media-sm-1",
+      "eventId": "event-sneh-milan-2026",
+      "mediaType": "IMAGE",
+      "fileName": "sneh-milan-stage-opening.jpg",
+      "mediaUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+      "title": "Stage Opening Ceremony & Lamp Lighting",
+      "createdAt": "2026-01-19T10:05:00Z"
+    },
+    {
+      "id": "media-sm-2",
+      "eventId": "event-sneh-milan-2026",
+      "mediaType": "IMAGE",
+      "fileName": "family-gathering-portrait.jpg",
+      "mediaUrl": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80",
+      "title": "Community Members & Elders Blessing",
+      "createdAt": "2026-01-19T10:10:00Z"
+    },
+    {
+      "id": "media-sm-3",
+      "eventId": "event-sneh-milan-2026",
+      "mediaType": "IMAGE",
+      "fileName": "student-achievers-felicitation.jpg",
+      "mediaUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+      "title": "Academic Felicitation of Bright Scholars",
+      "createdAt": "2026-01-19T10:15:00Z"
+    },
+    {
+      "id": "media-sm-4",
+      "eventId": "event-sneh-milan-2026",
+      "mediaType": "VIDEO",
+      "fileName": "cultural-dance-highlights.mp4",
+      "mediaUrl": "https://www.youtube.com/watch?v=w0pI_ynJqE4",
+      "title": "Cultural Garba & Folk Dance Highlights",
+      "thumbnailUrl": "https://i.ytimg.com/vi/w0pI_ynJqE4/hqdefault.jpg",
+      "createdAt": "2026-01-19T10:20:00Z"
+    },
+    {
+      "id": "media-nav-1",
+      "eventId": "event-navratri-2025",
+      "mediaType": "IMAGE",
+      "fileName": "navratri-garba-circle.jpg",
+      "mediaUrl": "https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?auto=format&fit=crop&w=1200&q=80",
+      "title": "Maha Aarti & Festive Garba Whirl",
+      "createdAt": "2025-10-05T09:05:00Z"
+    },
+    {
+      "id": "media-nav-2",
+      "eventId": "event-navratri-2025",
+      "mediaType": "IMAGE",
+      "fileName": "traditional-ethnic-attire.jpg",
+      "mediaUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
+      "title": "Families in Traditional Gujarati Attire",
+      "createdAt": "2025-10-05T09:10:00Z"
+    },
+    {
+      "id": "media-nav-3",
+      "eventId": "event-navratri-2025",
+      "mediaType": "VIDEO",
+      "fileName": "navratri-celebration-video.mp4",
+      "mediaUrl": "https://www.youtube.com/watch?v=w0pI_ynJqE4",
+      "title": "Navratri Dandiya Raas Highlights",
+      "thumbnailUrl": "https://i.ytimg.com/vi/w0pI_ynJqE4/hqdefault.jpg",
+      "createdAt": "2025-10-05T09:15:00Z"
+    },
+    {
+      "id": "media-1793872051181-nbeb3",
+      "eventId": "event-1793872042510-ngij1",
+      "mediaType": "IMAGE",
+      "fileName": "Peppol E-Invoicing Flow Infographic (1).png",
+      "googleDriveFileId": "1s5NT74zf0a9Jc26Q7sGI9ru5fQ-wo0Rj",
+      "mediaUrl": "/api/drive/file/1s5NT74zf0a9Jc26Q7sGI9ru5fQ-wo0Rj",
+      "mimeType": "image/png",
+      "title": "Peppol E-Invoicing Flow Infographic (1)",
+      "createdAt": "2026-11-05T09:47:31.181Z"
+    },
+    {
+      "id": "media-1793872051182-0958y",
+      "eventId": "event-1793872042510-ngij1",
+      "mediaType": "IMAGE",
+      "fileName": "Peppol E-Invoicing Flow Infographic_compressed.webp",
+      "googleDriveFileId": "1lGgrayPiyjo4gJZH8WDvkAPxWqPFppkl",
+      "mediaUrl": "/api/drive/file/1lGgrayPiyjo4gJZH8WDvkAPxWqPFppkl",
+      "mimeType": "image/webp",
+      "title": "Peppol E-Invoicing Flow Infographic_compressed",
+      "createdAt": "2026-11-05T09:47:31.181Z"
+    },
+    {
+      "id": "media-1793872051182-tlr5q",
+      "eventId": "event-1793872042510-ngij1",
+      "mediaType": "IMAGE",
+      "fileName": "pint-ae-validator-preview.avif",
+      "googleDriveFileId": "1c0qJCCE5t4f7-K9V_KJxkbjCkFeutM28",
+      "mediaUrl": "/api/drive/file/1c0qJCCE5t4f7-K9V_KJxkbjCkFeutM28",
+      "mimeType": "image/avif",
+      "title": "pint-ae-validator-preview",
+      "createdAt": "2026-11-05T09:47:31.181Z"
+    }
+  ],
+  "settings": {
+    "channelId": "UC8JFiZWrTXkqAkDHO4VcInw",
+    "channelTitle": "Bhatiya Parivar",
+    "subscribersCount": "142K",
+    "viewsCount": "12.4M",
+    "lastSyncedAt": "2026-10-31T12:00:00.000Z"
+  }
+}
