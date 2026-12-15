@@ -2,8 +2,10 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Users, UserPlus, Sparkles } from 'lucide-react';
-import { getMembers, getDesignations } from '@/lib/yuva-db';
+import { getDesignations } from '@/lib/yuva-db';
+import { listPublicYuvaCommitteeMembers } from '@/lib/yuva-committee-db';
 import MembersDirectoryClient from '@/components/yuva/MembersDirectoryClient';
+import { MemberProfile } from '@/types/yuva';
 
 export const metadata: Metadata = {
   title: 'Members Directory | Bhatiya Parivar Yuva Committee',
@@ -14,8 +16,28 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function MembersPage() {
-  const members = await getMembers(false);
+  const dbMembers = await listPublicYuvaCommitteeMembers();
   const designations = await getDesignations();
+  const members: MemberProfile[] = dbMembers.map((m) => ({
+    id: m.id,
+    member_code: m.designation,
+    full_name: m.full_name,
+    email: '',
+    mobile: '',
+    designation_id: undefined,
+    designation: {
+      id: m.designation,
+      name: m.designation,
+      display_order: 1,
+      created_at: m.joining_date,
+    },
+    membership_status: 'ACTIVE',
+    joining_date: m.joining_date,
+    is_public: true,
+    show_contact_public: false,
+    created_at: m.joining_date,
+    updated_at: m.joining_date,
+  }));
 
   return (
     <div className="min-h-screen py-10 sm:py-16">

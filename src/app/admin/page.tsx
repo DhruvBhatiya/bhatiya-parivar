@@ -28,7 +28,8 @@ import {
   Clock,
   TrendingUp,
   Award,
-  ShieldCheck
+  ShieldCheck,
+  Cake
 } from 'lucide-react';
 import { Youtube } from '@/components/BrandIcons';
 import { useToast } from '@/components/Toast';
@@ -44,12 +45,18 @@ import PendingPaymentsTab from '@/components/admin/yuva/PendingPaymentsTab';
 import ExpensesManagementTab from '@/components/admin/yuva/ExpensesManagementTab';
 import DesignationManagementTab from '@/components/admin/yuva/DesignationManagementTab';
 import FinancialLedgerAuditTab from '@/components/admin/yuva/FinancialLedgerAuditTab';
+import FamilyManagementClient from '@/components/admin/family/FamilyManagementClient';
+import BirthdayAdminTab from '@/components/admin/family/BirthdayAdminTab';
+import YuvaCommitteeMembersClient from '@/components/admin/yuva/YuvaCommitteeMembersClient';
 import { YouTubeVideo, Photo, EventItem } from '@/types';
 import { compressImage } from '@/lib/image-compression';
 
 type TabType =
   | 'manage-events'
   | 'create-event'
+  | 'families'
+  | 'birthdays'
+  | 'yuva-committee-db'
   | 'yuva-members'
   | 'yuva-contributions'
   | 'yuva-pending'
@@ -550,6 +557,9 @@ export default function AdminPage() {
           {[
             { id: 'manage-events', label: `Events & Sammelan (${events.length})`, icon: Calendar },
             { id: 'create-event', label: 'Create Event', icon: Plus },
+            { id: 'families', label: 'Family Management', icon: Users },
+            { id: 'birthdays', label: 'Birthday Wishes', icon: Cake },
+            { id: 'yuva-committee-db', label: 'Committee Registry', icon: Award },
             { id: 'yuva-members', label: 'Yuva Members', icon: Users },
             { id: 'yuva-contributions', label: '₹50 Contributions', icon: Wallet },
             { id: 'yuva-pending', label: 'Pending Dues', icon: Clock },
@@ -592,6 +602,12 @@ export default function AdminPage() {
         )}
 
         {/* TAB: Yuva Committee Members */}
+        {activeTab === 'families' && <FamilyManagementClient />}
+
+        {activeTab === 'birthdays' && <BirthdayAdminTab />}
+
+        {activeTab === 'yuva-committee-db' && <YuvaCommitteeMembersClient />}
+
         {activeTab === 'yuva-members' && <ManageMembersTab />}
 
         {/* TAB: Yuva ₹50 Contributions Dashboard */}

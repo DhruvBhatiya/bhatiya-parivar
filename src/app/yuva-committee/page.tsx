@@ -17,7 +17,8 @@ import {
   ChevronRight,
   CheckCircle2,
 } from 'lucide-react';
-import { getMembers, getDesignations, getContributionSettings, getFinancialSummary } from '@/lib/yuva-db';
+import { getContributionSettings } from '@/lib/yuva-db';
+import { listPublicYuvaCommitteeMembers } from '@/lib/yuva-committee-db';
 
 export const metadata: Metadata = {
   title: 'Yuva Committee | Bhatiya Parivar',
@@ -32,10 +33,8 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function YuvaCommitteePage() {
-  const members = await getMembers(false);
-  const designations = await getDesignations();
+  const members = await listPublicYuvaCommitteeMembers();
   const settings = await getContributionSettings();
-  const summary = await getFinancialSummary();
 
   const totalMembers = members.length;
   const activeLeaders = members.slice(0, 4);
@@ -193,48 +192,47 @@ export default async function YuvaCommitteePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {activeLeaders.map((leader) => (
-              <div
-                key={leader.id}
-                className="group rounded-3xl border border-border bg-surface overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col"
-              >
-                <div className="relative aspect-square w-full bg-surface-subtle overflow-hidden">
-                  <img
-                    src={leader.profile_image || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80'}
-                    alt={leader.full_name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface/90 backdrop-blur-md text-text-primary border border-border shadow-xs">
-                    {leader.member_code}
-                  </div>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-primary">
-                      {leader.designation?.name || 'Committee Member'}
+          {activeLeaders.length === 0 ? (
+            <div className="p-10 rounded-3xl border border-dashed border-border bg-surface text-center space-y-2">
+              <Users className="w-8 h-8 text-text-muted mx-auto" />
+              <p className="text-sm font-bold text-text-primary">No committee members added yet</p>
+              <p className="text-xs text-text-secondary">
+                Committee members added in the admin database will appear here automatically.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {activeLeaders.map((leader) => (
+                <div
+                  key={leader.id}
+                  className="group rounded-3xl border border-border bg-surface overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col"
+                >
+                  <div className="relative aspect-square w-full bg-surface-subtle overflow-hidden flex items-center justify-center">
+                    <span className="text-5xl font-black text-primary/30">
+                      {leader.full_name.charAt(0).toUpperCase()}
                     </span>
-                    <h3 className="text-base font-bold text-text-primary mt-0.5 line-clamp-1">{leader.full_name}</h3>
-                    <p className="text-xs text-text-secondary mt-1.5 line-clamp-2 leading-relaxed">
-                      {leader.bio || 'Proud youth member contributing towards Bhatiya Parivar development and social welfare.'}
-                    </p>
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface/90 backdrop-blur-md text-text-primary border border-border shadow-xs">
+                      {leader.designation}
+                    </div>
                   </div>
 
-                  <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
-                    <span className="text-text-muted text-[11px]">Since {leader.joining_date.substring(0, 4)}</span>
-                    <Link
-                      href={`/members/${leader.id}`}
-                      className="font-bold text-primary hover:text-primary-hover inline-flex items-center gap-1"
-                    >
-                      <span>View Profile</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-primary">
+                        {leader.designation}
+                      </span>
+                      <h3 className="text-base font-bold text-text-primary mt-0.5 line-clamp-1">{leader.full_name}</h3>
+                    </div>
+
+                    <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
+                      <span className="text-text-muted text-[11px]">Since {leader.joining_date.substring(0, 4)}</span>
+                      <span className="font-semibold text-emerald-600 text-[11px]">Active</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Join CTA Banner */}

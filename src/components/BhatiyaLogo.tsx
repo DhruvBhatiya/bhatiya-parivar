@@ -124,7 +124,7 @@ export default function BhatiyaLogo({
       <div className="flex flex-col text-left">
         <div className="flex items-center gap-1.5 leading-none">
           <span className={`font-black tracking-tight text-text-primary ${textSize} transition-colors group-hover:text-primary`}>
-            BHATIYA
+            B
           </span>
           <span className={`font-black tracking-tight text-primary ${textSize}`}>
             PARIVAR

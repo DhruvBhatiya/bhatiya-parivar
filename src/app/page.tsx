@@ -2,49 +2,26 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, Calendar, Video, Camera, ArrowRight, Heart, Users, MapPin } from 'lucide-react';
+import { Sparkles, Calendar, ArrowRight, Heart, Users, MapPin } from 'lucide-react';
 import HeroSection from '@/components/HeroSection';
-import FeaturedVideos from '@/components/FeaturedVideos';
-import RecentPhotos from '@/components/RecentPhotos';
+import BirthdayWishesSection from '@/components/BirthdayWishesSection';
 import ContactSection from '@/components/ContactSection';
-import VideoModal from '@/components/VideoModal';
-import PhotoLightbox from '@/components/PhotoLightbox';
-import { YouTubeVideo, Photo, EventItem } from '@/types';
+import { EventItem } from '@/types';
 
 export default function HomePage() {
-  const [videos, setVideos] = useState<YouTubeVideo[]>([]);
-  const [photos, setPhotos] = useState<Photo[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
-  const [selectedVideo, setSelectedVideo] = useState<YouTubeVideo | null>(null);
-  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadData() {
       try {
-        const [videosRes, photosRes, eventsRes] = await Promise.all([
-          fetch('/api/youtube/videos').then((r) => r.json()),
-          fetch('/api/photos').then((r) => r.json()),
-          fetch('/api/events').then((r) => r.json()),
-        ]);
-
-        if (videosRes.videos) setVideos(videosRes.videos);
-        if (photosRes.photos) setPhotos(photosRes.photos);
+        const eventsRes = await fetch('/api/events').then((r) => r.json());
         if (eventsRes.events) setEvents(eventsRes.events);
       } catch (err) {
         console.error('Error loading initial homepage data:', err);
-      } finally {
-        setLoading(false);
       }
     }
     loadData();
   }, []);
-
-  const handleWatchLatest = () => {
-    if (videos.length > 0) {
-      setSelectedVideo(videos[0]);
-    }
-  };
 
   const formatDate = (dateStr: string) => {
     try {
@@ -62,7 +39,10 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <HeroSection onWatchLatest={handleWatchLatest} />
+      <HeroSection />
+
+      {/* Birthday Wishes Section */}
+      <BirthdayWishesSection />
 
       {/* Featured Events Section */}
       {events.length > 0 && (
@@ -235,21 +215,21 @@ export default function HomePage() {
 
                 <div className="p-5 rounded-2xl border border-border bg-surface space-y-3 hover:border-primary/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <div className="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
-                    <Video className="w-5 h-5" />
+                    <Users className="w-5 h-5" />
                   </div>
-                  <h4 className="text-sm font-bold text-text-primary">Cultural Videos</h4>
+                  <h4 className="text-sm font-bold text-text-primary">Yuva Committee</h4>
                   <p className="text-xs text-text-secondary leading-relaxed">
-                    High definition video recordings of Garba, speeches, and programs.
+                    Youth leadership driving community welfare, sports, and education support.
                   </p>
                 </div>
 
                 <div className="p-5 rounded-2xl border border-border bg-surface space-y-3 hover:border-primary/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                    <Camera className="w-5 h-5" />
+                    <Heart className="w-5 h-5" />
                   </div>
-                  <h4 className="text-sm font-bold text-text-primary">Photo Archive</h4>
+                  <h4 className="text-sm font-bold text-text-primary">Family Unity</h4>
                   <p className="text-xs text-text-secondary leading-relaxed">
-                    Permanent cloud-stored galleries organized by dedicated event folders.
+                    Celebrating milestones, birthdays, and lifelong bonds across generations.
                   </p>
                 </div>
               </div>
@@ -258,33 +238,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Videos Section */}
-      <FeaturedVideos
-        videos={videos}
-        onSelectVideo={(video) => setSelectedVideo(video)}
-      />
-
-      {/* Recent Photos Section */}
-      <RecentPhotos
-        photos={photos}
-        onSelectPhoto={(photo) => setSelectedPhoto(photo)}
-      />
-
       {/* Contact Section */}
       <ContactSection />
-
-      {/* Interactive Modals */}
-      <VideoModal
-        video={selectedVideo}
-        onClose={() => setSelectedVideo(null)}
-      />
-
-      <PhotoLightbox
-        photo={selectedPhoto}
-        photos={photos}
-        onClose={() => setSelectedPhoto(null)}
-        onNavigate={(nextPhoto) => setSelectedPhoto(nextPhoto)}
-      />
     </div>
   );
 }

@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "id": "birthday-settings-1",
+    "wishes_enabled": true,
+    "email_enabled": false,
+    "whatsapp_enabled": false,
+    "custom_message": "Happy Birthday! 🎂 Wishing you happiness, good health, success and prosperity. May your year ahead be filled with wonderful moments. With love, Bhatiya Parivar.",
+    "notification_time": "08:00",
+    "timezone": "Asia/Kolkata",
+    "updated_by": "SYSTEM",
+    "updated_at": "2026-12-14T13:20:02.046Z"
+  },
+  "notifications": []
+}

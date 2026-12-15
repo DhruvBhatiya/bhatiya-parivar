@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Heart, Calendar, Video, Image as ImageIcon, Shield, ExternalLink } from 'lucide-react';
+import { Mail, Heart, Calendar, Shield, ExternalLink } from 'lucide-react';
 import { Youtube, Github, Instagram } from './BrandIcons';
 import BhatiyaLogo from './BhatiyaLogo';
 
@@ -83,18 +83,6 @@ export default function Footer() {
                 <Link href="/events" className="text-text-secondary hover:text-primary transition-colors flex items-center gap-2 group">
                   <Calendar className="w-3.5 h-3.5 text-primary" />
                   <span className="font-semibold text-text-primary group-hover:text-primary transition-colors">Events & Sammelan</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/videos" className="text-text-secondary hover:text-primary transition-colors flex items-center gap-2 group">
-                  <Video className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
-                  <span>Cultural Videos</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="text-text-secondary hover:text-primary transition-colors flex items-center gap-2 group">
-                  <ImageIcon className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
-                  <span>Photo Gallery</span>
                 </Link>
               </li>
               <li>

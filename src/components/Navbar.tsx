@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Video, Image as ImageIcon, Shield, Menu, X, Calendar, Users, UserCheck, Wallet, LogIn } from 'lucide-react';
+import { Shield, Menu, X, Calendar, Users } from 'lucide-react';
 import { Youtube } from './BrandIcons';
 import ThemeToggle from './ThemeToggle';
 import BhatiyaLogo from './BhatiyaLogo';
@@ -11,11 +11,9 @@ import BhatiyaLogo from './BhatiyaLogo';
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Yuva Committee', href: '/yuva-committee', icon: Users },
-  { label: 'Members', href: '/members', icon: UserCheck },
-  { label: 'Contributions', href: '/contributions', icon: Wallet },
+  // { label: 'Members', href: '/members', icon: UserCheck },
+  // { label: 'Contributions', href: '/contributions', icon: Wallet },
   { label: 'Events', href: '/events', icon: Calendar },
-  { label: 'Videos', href: '/videos', icon: Video },
-  { label: 'Gallery', href: '/gallery', icon: ImageIcon },
   { label: 'Admin Studio', href: '/admin', icon: Shield },
 ];
 
@@ -73,13 +71,13 @@ export default function Navbar() {
 
           {/* Right Action Bar */}
           <div className="hidden lg:flex items-center gap-2.5">
-            <Link
+            {/* <Link
               href="/member/dashboard"
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Member Portal</span>
-            </Link>
+            </Link> */}
 
             <Link
               href="/events"
@@ -137,14 +135,14 @@ export default function Navbar() {
               );
             })}
             <div className="pt-3 border-t border-border mt-2 space-y-2">
-              <Link
+              {/* <Link
                 href="/member/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-2xl text-sm font-semibold text-emerald-700 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/20"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Member Portal & Contributions</span>
-              </Link>
+              </Link> */}
               <Link
                 href="/events"
                 onClick={() => setMobileMenuOpen(false)}
