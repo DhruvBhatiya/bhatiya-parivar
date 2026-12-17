@@ -11,18 +11,9 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="py-20 lg:py-28 border-t border-border bg-[#FAF8F2] dark:bg-background relative overflow-hidden"
+      className="scroll-mt-20 pt-8 border-t border-[#E2E8F0] dark:border-border space-y-8 relative"
     >
-      <AnimatedGridPattern
-        numSquares={24}
-        maxOpacity={0.07}
-        duration={4}
-        className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] inset-x-0 inset-y-[-10%] h-[120%] -z-10"
-      />
-      <div className="absolute top-20 left-1/4 w-96 h-96 bg-[#D4A84F]/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-[#142B4A]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12 relative z-10">
+      <div className="space-y-8 relative z-10">
         {/* Two-Column Header + Community Imagery */}
         <BlurFade inView>
           <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md p-8 sm:p-10 lg:p-12 shadow-sm">
@@ -35,7 +26,7 @@ export default function AboutSection() {
                   <span>About Bhatiya Parivar</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-text-primary tracking-tight">
+                <h2 id="about-parivar" className="scroll-mt-20 font-heading text-2xl sm:text-3xl font-bold text-[#142B4A] tracking-tight">
                   About Us
                 </h2>
 

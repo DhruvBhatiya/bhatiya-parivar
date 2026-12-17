@@ -32,24 +32,18 @@ export default function CommunityHighlightsSection({
   const topCommitteeMembers = committeeMembers.slice(0, 4);
 
   return (
-    <section className="py-20 lg:py-24 border-t border-border bg-white dark:bg-background relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
-        <BlurFade inView>
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-[#FAF8F2] dark:bg-surface text-[#142B4A] dark:text-[#D4A84F] border border-[#D4A84F]/40">
-              <Users className="w-3.5 h-3.5 text-[#D4A84F]" />
-              <span>Community Directory Highlights</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#142B4A] dark:text-text-primary tracking-tight">
-              Connected Families & Committee Members
-            </h2>
-            <p className="text-sm text-[#64748B]">
-              Publicly approved households and active Yuva Committee members strengthening Bhatiya Parivar across cities.
-            </p>
-          </div>
-        </BlurFade>
+    <section className="space-y-4">
+      <div className="flex items-center gap-2.5">
+        <span className="w-1 h-5 rounded-full bg-[#D4A84F]" aria-hidden="true" />
+        <h2
+          id="family-highlights"
+          className="scroll-mt-20 font-heading text-xl sm:text-2xl font-bold text-[#142B4A]"
+        >
+          Family Highlights
+        </h2>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Recently Added Families */}
           <BlurFade delay={0.06} inView>
             <div className="p-6 sm:p-8 rounded-3xl border border-border bg-white dark:bg-surface shadow-xs space-y-6 h-full flex flex-col justify-between">
@@ -60,7 +54,7 @@ export default function CommunityHighlightsSection({
                       <Home className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-[#142B4A] dark:text-text-primary">Registered Families</h3>
+                      <h3 id="registered-families" className="scroll-mt-20 text-base font-bold text-[#142B4A]">Registered Families</h3>
                       <p className="text-xs text-[#64748B]">Publicly approved households</p>
                     </div>
                   </div>
@@ -139,7 +133,7 @@ export default function CommunityHighlightsSection({
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-[#142B4A] dark:text-text-primary">Yuva Committee Directory</h3>
+                      <h3 id="committee-directory" className="scroll-mt-20 text-base font-bold text-[#142B4A]">Yuva Committee Directory</h3>
                       <p className="text-xs text-[#64748B]">Verified Supabase committee records</p>
                     </div>
                   </div>
@@ -197,7 +191,6 @@ export default function CommunityHighlightsSection({
             </div>
           </BlurFade>
         </div>
-      </div>
     </section>
   );
 }

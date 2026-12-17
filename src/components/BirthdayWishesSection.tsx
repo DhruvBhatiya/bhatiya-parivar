@@ -31,10 +31,8 @@ export default function BirthdayWishesSection() {
 
   if (loading) {
     return (
-      <section className="py-14 border-t border-border bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-44 rounded-3xl border border-border bg-surface animate-pulse" />
-        </div>
+      <section className="pt-4">
+        <div className="h-36 rounded-2xl border border-[#E2E8F0] bg-surface animate-pulse" />
       </section>
     );
   }
@@ -49,13 +47,9 @@ export default function BirthdayWishesSection() {
   return (
     <section
       aria-labelledby="birthday-wishes-heading"
-      className="py-16 sm:py-20 border-t border-border bg-surface/60 relative overflow-hidden"
+      className="pt-8 border-t border-[#E2E8F0] dark:border-border space-y-6 relative"
     >
-      {/* Subtle decorative glow */}
-      <div className="absolute -top-24 left-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+      <div className="space-y-6">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
