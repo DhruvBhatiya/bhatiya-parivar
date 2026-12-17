@@ -58,56 +58,46 @@ export default function CommunityStatsSection({
   ];
 
   return (
-    <section className="py-16 lg:py-20 border-t border-border bg-surface/60 relative overflow-hidden">
-      <DotPattern className="opacity-20 [mask-image:radial-gradient(650px_circle_at_center,white,transparent)] -z-10" />
+    <section className="space-y-4 relative">
+      <div className="flex items-center gap-2.5">
+        <span className="w-1 h-5 rounded-full bg-[#D4A84F]" aria-hidden="true" />
+        <h2
+          id="community-highlights"
+          className="scroll-mt-20 font-heading text-xl sm:text-2xl font-bold text-[#142B4A]"
+        >
+          Community Highlights
+        </h2>
+      </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <BlurFade inView>
-          <div className="text-center max-w-2xl mx-auto space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
-              <BarChart3 className="w-3.5 h-3.5" />
-              <span>Our Community in Numbers</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-text-primary tracking-tight">
-              Growing Together Across Generations
-            </h2>
-            <p className="text-sm text-text-secondary">
-              Live community figures from our verified family directory, events archive, and Yuva Committee portal.
-            </p>
-          </div>
-        </BlurFade>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {stats.map((stat, idx) => {
-            const Icon = stat.icon;
-            return (
-              <BlurFade key={stat.label} delay={0.05 * idx} inView>
-                <MagicCard className="p-6 sm:p-7 h-full">
-                  <div className="flex flex-col justify-between h-full space-y-4">
-                    <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${stat.color}`}>
-                      <Icon className="w-5 h-5" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {stats.map((stat, idx) => {
+          const Icon = stat.icon;
+          return (
+            <BlurFade key={stat.label} delay={0.04 * idx} inView>
+              <div className="p-4 sm:p-5 h-full rounded-xl border border-[#EAEAEA] bg-[#FFFFFF]">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] flex items-center justify-center shrink-0 text-[#D4A84F]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xl sm:text-2xl font-bold text-[#142B4A] tracking-tight leading-none">
+                      {loading ? (
+                        <span className="inline-block w-12 h-6 rounded bg-[#F7F7F7] animate-pulse" />
+                      ) : stat.value > 0 ? (
+                        <NumberTicker value={stat.value} />
+                      ) : (
+                        <span>0</span>
+                      )}
                     </div>
-                    <div className="space-y-1">
-                      <div className="text-3xl sm:text-4xl font-black text-text-primary tracking-tight">
-                        {loading ? (
-                          <span className="inline-block w-16 h-9 rounded-lg bg-surface-subtle animate-pulse" />
-                        ) : stat.value > 0 ? (
-                          <NumberTicker value={stat.value} />
-                        ) : (
-                          <span>0</span>
-                        )}
-                      </div>
-                      <div className="text-sm font-bold text-text-primary">{stat.label}</div>
-                      <p className="text-xs text-text-muted">
-                        {stat.value > 0 ? stat.subText : stat.emptyText}
-                      </p>
+                    <div className="text-xs font-medium text-[#64748B] truncate mt-1">
+                      {stat.label}
                     </div>
                   </div>
-                </MagicCard>
-              </BlurFade>
-            );
-          })}
-        </div>
+                </div>
+              </div>
+            </BlurFade>
+          );
+        })}
       </div>
     </section>
   );

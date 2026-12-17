@@ -10,41 +10,40 @@ import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern'
 
 export default function RegistrationCtaSection() {
   return (
-    <section className="py-20 lg:py-24 border-t border-border bg-surface/50 relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="pt-6">
+      <div>
         <BlurFade inView>
-          <div className="relative overflow-hidden rounded-3xl border border-[#D4A84F]/40 bg-gradient-to-br from-[#FAF8F2] via-white to-[#E8EDF3]/50 dark:from-[#112238] dark:via-[#142B4A] dark:to-[#0A1524] p-8 sm:p-12 lg:p-16 text-center shadow-lg">
-            <AnimatedGridPattern
-              numSquares={22}
-              maxOpacity={0.1}
-              className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)] -z-10"
-            />
-            <BorderBeam size={180} duration={11} colorFrom="#142B4A" colorTo="#D4A84F" />
-
-            <div className="max-w-3xl mx-auto space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-[#142B4A]/10 text-[#142B4A] dark:text-[#D4A84F] border border-[#D4A84F]/40">
+          <div className="relative overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-8 sm:p-10 text-center space-y-5">
+            <div className="max-w-2xl mx-auto space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F2] text-[#142B4A] border border-[#D4A84F]/40">
                 <Sparkles className="w-3.5 h-3.5 text-[#D4A84F]" />
                 <span>Join Our Growing Parivar</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-text-primary tracking-tight leading-tight">
+              <h2
+                id="join-community"
+                className="scroll-mt-20 font-heading text-2xl sm:text-3xl font-bold text-[#142B4A] tracking-tight leading-tight"
+              >
                 Your Family Is Part of Our Story.
               </h2>
 
-              <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-[#263238] max-w-xl mx-auto leading-relaxed">
                 Join Bhatiya Parivar and stay connected with families, community activities, celebrations, and upcoming events.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                <ShimmerLink href="/signup" className="gap-2 text-sm font-bold px-7 py-3.5">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  href="/family/register"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold text-[#FFFFFF] bg-[#142B4A] hover:bg-[#1D3B61] transition-colors"
+                >
                   <UserPlus className="w-4 h-4 text-[#D4A84F]" />
                   <span>Register Your Family</span>
                   <ArrowRight className="w-4 h-4 text-[#D4A84F]" />
-                </ShimmerLink>
+                </Link>
 
                 <Link
-                  href="/login"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold border border-[#D4A84F] bg-[#D4A84F] hover:bg-[#C2963D] text-[#142B4A] shadow-xs transition-all hover:scale-[1.02]"
+                  href="/family/login"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold border border-[#D4A84F] bg-[#FFFFFF] hover:bg-[#FAF8F2] text-[#142B4A] transition-colors"
                 >
                   <LogIn className="w-4 h-4 text-[#142B4A]" />
                   <span>Already Registered? Login</span>

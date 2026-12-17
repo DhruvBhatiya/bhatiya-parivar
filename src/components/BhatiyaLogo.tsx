@@ -123,21 +123,17 @@ export default function BhatiyaLogo({
       {Emblem}
       <div className="flex flex-col text-left">
         <div className="flex items-center gap-1.5 leading-none">
-          <span className={`font-black tracking-tight text-text-primary ${textSize} transition-colors group-hover:text-primary`}>
-            B
+          <span className={`font-black tracking-tight text-[#142B4A] ${textSize} transition-colors`}>
+            BHATIYA
           </span>
-          <span className={`font-black tracking-tight text-primary ${textSize}`}>
+          <span className={`font-black tracking-tight text-[#142B4A] ${textSize}`}>
             PARIVAR
           </span>
         </div>
         {showTagline && (
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span className={`font-semibold tracking-wider text-text-muted uppercase ${subtextSize}`}>
-              Ekta • Sanskruti • Gaurav
-            </span>
-            <span className="w-1 h-1 rounded-full bg-[#D4A84F] inline-block" />
-            <span className={`font-bold text-[#D4A84F] ${subtextSize}`}>
-              પરિવાર
+            <span className={`font-semibold tracking-wider text-[#64748B] uppercase ${subtextSize}`}>
+              Unity • Culture • Community
             </span>
           </div>
         )}

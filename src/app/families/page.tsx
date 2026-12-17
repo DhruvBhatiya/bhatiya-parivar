@@ -59,7 +59,7 @@ export default function PublicFamiliesDirectoryPage() {
           <Users className="w-3.5 h-3.5" />
           Bhatiya Parivar Directory
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-text-primary">
+        <h1 id="directory-header" data-toc="Family Directory" className="scroll-mt-20 text-3xl sm:text-4xl font-black text-[#142B4A]">
           Community Family Directory
         </h1>
         <p className="text-sm text-text-secondary">

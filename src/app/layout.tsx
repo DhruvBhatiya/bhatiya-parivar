@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import PublicLayout from '@/components/layout/PublicLayout';
 import { ToastProvider } from '@/components/Toast';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const poppins = Poppins({
+  variable: '--font-poppins',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const playfair = Playfair_Display({
+  variable: '--font-playfair',
   subsets: ['latin'],
+  weight: ['600', '700', '800'],
 });
 
 export const viewport: Viewport = {
@@ -71,17 +72,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${playfair.variable} antialiased`}>
       <body className="min-h-screen flex flex-col bg-background text-text-primary selection:bg-primary/20 selection:text-primary">
         <ToastProvider>
-          <Suspense fallback={<div className="h-16 w-full bg-background" />}>
-            <Navbar />
-          </Suspense>
-          <main className="flex-1">
-            {children}
-          </main>
-          <Suspense fallback={null}>
-            <Footer />
+          <Suspense fallback={<div className="min-h-screen bg-background" />}>
+            <PublicLayout>{children}</PublicLayout>
           </Suspense>
         </ToastProvider>
         <SpeedInsights />

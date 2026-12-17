@@ -27,34 +27,26 @@ export default function UpcomingEventsSection({ events, loading = false }: Upcom
   };
 
   return (
-    <section className="py-20 lg:py-24 border-t border-border bg-surface/50 relative overflow-hidden">
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section className="space-y-5">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <span className="w-1 h-5 rounded-full bg-[#D4A84F]" aria-hidden="true" />
+          <h2
+            id="upcoming-events"
+            className="scroll-mt-20 font-heading text-xl sm:text-2xl font-bold text-[#142B4A]"
+          >
+            Upcoming Events
+          </h2>
+        </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <BlurFade inView>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Community Gatherings</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-text-primary tracking-tight">
-                Upcoming & Recent Events
-              </h2>
-              <p className="text-sm text-text-secondary max-w-xl">
-                Recent and upcoming gatherings, cultural festivities, and memorable family reunions.
-              </p>
-            </div>
-
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 border border-primary/20 transition-all hover:scale-102 self-start sm:self-auto cursor-pointer"
-            >
-              <span>View All Events ({events.length})</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </BlurFade>
+        <Link
+          href="/events"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#142B4A] hover:text-[#D4A84F] transition-colors shrink-0"
+        >
+          <span>View All Events ({events.length})</span>
+          <ArrowRight className="w-3.5 h-3.5 text-[#D4A84F]" />
+        </Link>
+      </div>
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -154,7 +146,6 @@ export default function UpcomingEventsSection({ events, loading = false }: Upcom
             })}
           </div>
         )}
-      </div>
     </section>
   );
 }
