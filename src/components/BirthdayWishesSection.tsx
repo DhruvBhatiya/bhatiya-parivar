@@ -3,6 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Cake, Sparkles, CalendarDays, PartyPopper } from 'lucide-react';
 import { BirthdayFeedResponse } from '@/types/birthday';
+import { BlurFade } from './magicui/blur-fade';
+import { MagicCard } from './magicui/magic-card';
+import { BorderBeam } from './magicui/border-beam';
 
 export default function BirthdayWishesSection() {
   const [feed, setFeed] = useState<BirthdayFeedResponse | null>(null);
@@ -52,7 +55,7 @@ export default function BirthdayWishesSection() {
       <div className="absolute -top-24 left-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
@@ -83,11 +86,12 @@ export default function BirthdayWishesSection() {
                 : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
             }`}
           >
-            {feed.today.map((person) => (
-              <article
-                key={person.id}
-                className="relative p-6 sm:p-7 rounded-3xl border border-primary/30 bg-surface shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
-              >
+            {feed.today.map((person, idx) => (
+              <BlurFade key={person.id} delay={0.06 * idx} inView>
+                <article
+                  className="relative p-6 sm:p-7 rounded-3xl border border-primary/30 bg-surface shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+                >
+                  <BorderBeam size={120} duration={9} colorFrom="#ea580c" colorTo="#d97706" />
                 {/* Subtle confetti accents (static under reduced motion) */}
                 <div
                   aria-hidden="true"
@@ -132,6 +136,7 @@ export default function BirthdayWishesSection() {
                   {feed.custom_message}
                 </p>
               </article>
+              </BlurFade>
             ))}
           </div>
         ) : (
@@ -166,10 +171,8 @@ export default function BirthdayWishesSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {feed.upcoming.map((member) => (
-                <div
-                  key={member.id}
-                  className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex items-center gap-3.5"
-                >
+                <MagicCard key={member.id} className="rounded-2xl">
+                  <div className="p-4 flex items-center gap-3.5">
                   <div className="w-11 h-11 rounded-xl border border-border bg-surface-subtle flex items-center justify-center overflow-hidden shrink-0 font-bold text-primary text-sm">
                     {member.profile_photo ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -196,6 +199,7 @@ export default function BirthdayWishesSection() {
                     </p>
                   </div>
                 </div>
+                </MagicCard>
               ))}
             </div>
           </div>

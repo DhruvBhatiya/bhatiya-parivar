@@ -17,6 +17,11 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { MemberProfile, MonthlyContribution, PaymentTransaction } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { ShimmerLink } from '@/components/magicui/shimmer-button';
 
 export default function MemberDashboardPage() {
   const [member, setMember] = useState<MemberProfile | null>(null);
@@ -84,140 +89,153 @@ export default function MemberDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl border border-border bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-surface shadow-xs space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
-              Bhatiya Parivar Yuva Portal
-            </span>
-            <h1 className="text-xl sm:text-3xl font-black text-text-primary">
-              Welcome, {member?.full_name || 'Member'}!
-            </h1>
-            <p className="text-xs text-text-secondary">
-              Track your ₹50 monthly contributions, clear pending payments, and access verified digital receipts.
-            </p>
-          </div>
-
-          {totalPending > 0 ? (
-            <Link
-              href="/member/pending-payments"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-sm shrink-0 transition-transform hover:scale-105"
-            >
-              <Wallet className="w-4 h-4" />
-              <span>Pay Pending (₹{totalPending})</span>
-            </Link>
-          ) : (
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shrink-0">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>All Contributions Up-to-Date!</span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* KPI Stats Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
-          <span className="text-xs font-semibold text-text-muted uppercase">This Month</span>
-          <div className="text-xl sm:text-2xl font-black text-text-primary">
-            {currentMonthContrib ? (
-              currentMonthContrib.status === 'PAID' ? (
-                <span className="text-emerald-600">Paid ₹{currentMonthContrib.paid_amount}</span>
-              ) : (
-                <span className="text-amber-600">Pending ₹{currentMonthContrib.remaining_amount}</span>
-              )
-            ) : (
-              <span className="text-text-muted">Not Generated</span>
-            )}
-          </div>
-          <span className="text-[11px] text-text-secondary block">
-            Due by {currentMonthContrib?.due_date || '10th of month'}
-          </span>
-        </div>
-
-        <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
-          <span className="text-xs font-semibold text-text-muted uppercase">Total Paid</span>
-          <div className="text-xl sm:text-2xl font-black text-emerald-600">₹{totalPaid}</div>
-          <span className="text-[11px] text-text-secondary block">Lifetime verified dues</span>
-        </div>
-
-        <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
-          <span className="text-xs font-semibold text-text-muted uppercase">Pending Total</span>
-          <div className="text-xl sm:text-2xl font-black text-rose-600">₹{totalPending}</div>
-          <span className="text-[11px] text-text-secondary block">
-            {pendingContributions.length} month(s) pending
-          </span>
-        </div>
-
-        <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
-          <span className="text-xs font-semibold text-text-muted uppercase">Digital Receipts</span>
-          <div className="text-xl sm:text-2xl font-black text-primary">{transactions.length}</div>
-          <span className="text-[11px] text-text-secondary block">
-            <Link href="/member/receipts" className="text-primary hover:underline font-semibold">
-              View all receipts
-            </Link>
-          </span>
-        </div>
-      </div>
-
-      {/* Quick Access Action Shortcuts */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link
-          href="/member/pending-payments"
-          className="p-5 rounded-3xl border border-border bg-surface hover:border-primary/40 hover:shadow-md transition-all flex items-center justify-between group"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold">
-              <Clock className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
-                Pending Payments
-              </h3>
-              <p className="text-[11px] text-text-secondary">
-                {pendingContributions.length} month(s) outstanding
+      <BlurFade inView>
+        <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-br from-[#FAF8F2] via-white to-[#E8EDF3]/50 dark:from-[#112238] dark:via-[#142B4A] dark:to-[#0A1524] shadow-xs space-y-3">
+          <BorderBeam size={160} duration={11} colorFrom="#142B4A" colorTo="#D4A84F" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                Bhatiya Parivar Yuva Portal
+              </span>
+              <h1 className="text-xl sm:text-3xl font-black text-text-primary">
+                Welcome, {member?.full_name || 'Member'}!
+              </h1>
+              <p className="text-xs text-text-secondary">
+                Track your ₹50 monthly contributions, clear pending payments, and access verified digital receipts.
               </p>
             </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
-        </Link>
 
-        <Link
-          href="/member/receipts"
-          className="p-5 rounded-3xl border border-border bg-surface hover:border-primary/40 hover:shadow-md transition-all flex items-center justify-between group"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
-              <Receipt className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
-                Payment Receipts
-              </h3>
-              <p className="text-[11px] text-text-secondary">Download PDF statements</p>
-            </div>
+            {totalPending > 0 ? (
+              <ShimmerLink
+                href="/member/pending-payments"
+                className="gap-2 text-xs font-bold shrink-0 px-5 py-2.5"
+              >
+                <Wallet className="w-4 h-4" />
+                <span>Pay Pending (₹{totalPending})</span>
+              </ShimmerLink>
+            ) : (
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shrink-0">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>All Contributions Up-to-Date!</span>
+              </div>
+            )}
           </div>
-          <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
-        </Link>
+        </div>
+      </BlurFade>
 
-        <Link
-          href="/member/profile"
-          className="p-5 rounded-3xl border border-border bg-surface hover:border-primary/40 hover:shadow-md transition-all flex items-center justify-between group"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
-              <ShieldCheck className="w-5 h-5" />
+      {/* KPI Stats Cards */}
+      <BlurFade delay={0.08} inView>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
+            <span className="text-xs font-semibold text-text-muted uppercase">This Month</span>
+            <div className="text-xl sm:text-2xl font-black text-text-primary">
+              {currentMonthContrib ? (
+                currentMonthContrib.status === 'PAID' ? (
+                  <span className="text-emerald-600">Paid ₹<NumberTicker value={currentMonthContrib.paid_amount} /></span>
+                ) : (
+                  <span className="text-amber-600">Pending ₹<NumberTicker value={currentMonthContrib.remaining_amount} /></span>
+                )
+              ) : (
+                <span className="text-text-muted">Not Generated</span>
+              )}
             </div>
-            <div>
-              <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
-                Profile & Bio
-              </h3>
-              <p className="text-[11px] text-text-secondary">Update mobile, photo & bio</p>
-            </div>
+            <span className="text-[11px] text-text-secondary block">
+              Due by {currentMonthContrib?.due_date || '10th of month'}
+            </span>
           </div>
-          <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
-        </Link>
-      </div>
+
+          <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
+            <span className="text-xs font-semibold text-text-muted uppercase">Total Paid</span>
+            <div className="text-xl sm:text-2xl font-black text-emerald-600">₹<NumberTicker value={totalPaid} /></div>
+            <span className="text-[11px] text-text-secondary block">Lifetime verified dues</span>
+          </div>
+
+          <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
+            <span className="text-xs font-semibold text-text-muted uppercase">Pending Total</span>
+            <div className="text-xl sm:text-2xl font-black text-rose-600">₹<NumberTicker value={totalPending} /></div>
+            <span className="text-[11px] text-text-secondary block">
+              {pendingContributions.length} month(s) pending
+            </span>
+          </div>
+
+          <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-1.5">
+            <span className="text-xs font-semibold text-text-muted uppercase">Digital Receipts</span>
+            <div className="text-xl sm:text-2xl font-black text-primary"><NumberTicker value={transactions.length} /></div>
+            <span className="text-[11px] text-text-secondary block">
+              <Link href="/member/receipts" className="text-primary hover:underline font-semibold">
+                View all receipts
+              </Link>
+            </span>
+          </div>
+        </div>
+      </BlurFade>
+
+      {/* Quick Access Action Shortcuts */}
+      <BlurFade delay={0.14} inView>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <MagicCard>
+            <Link
+              href="/member/pending-payments"
+              className="p-5 flex items-center justify-between group h-full"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
+                    Pending Payments
+                  </h3>
+                  <p className="text-[11px] text-text-secondary">
+                    {pendingContributions.length} month(s) outstanding
+                  </p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
+            </Link>
+          </MagicCard>
+
+          <MagicCard>
+            <Link
+              href="/member/receipts"
+              className="p-5 flex items-center justify-between group h-full"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+                  <Receipt className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
+                    Payment Receipts
+                  </h3>
+                  <p className="text-[11px] text-text-secondary">Download PDF statements</p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
+            </Link>
+          </MagicCard>
+
+          <MagicCard>
+            <Link
+              href="/member/profile"
+              className="p-5 flex items-center justify-between group h-full"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-text-primary group-hover:text-primary transition-colors">
+                    Profile & Bio
+                  </h3>
+                  <p className="text-[11px] text-text-secondary">Update mobile, photo & bio</p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
+            </Link>
+          </MagicCard>
+        </div>
+      </BlurFade>
 
       {/* Recent Transactions List */}
       <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-4">

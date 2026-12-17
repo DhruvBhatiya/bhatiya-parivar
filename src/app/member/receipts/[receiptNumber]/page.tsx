@@ -15,6 +15,9 @@ import {
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { PaymentTransaction } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function ReceiptDetailPage() {
   return (
@@ -88,20 +91,25 @@ function ReceiptDetailInner() {
           <span>Back to All Receipts</span>
         </Link>
 
-        <button
+        <ShimmerButton
+          type="button"
           onClick={handlePrint}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary-hover shadow-sm transition-all"
+          className="gap-2 px-5 py-2.5 text-xs font-bold"
         >
           <Printer className="w-4 h-4" />
           <span>Print / Save as PDF</span>
-        </button>
+        </ShimmerButton>
       </div>
 
       {/* Official Receipt Card / Printable Document */}
+      <BlurFade inView>
       <div
         id="printable-receipt"
-        className="max-w-2xl mx-auto p-8 sm:p-12 rounded-3xl border border-border bg-surface shadow-lg space-y-8 print:border-none print:shadow-none print:p-0 print:m-0"
+        className="relative overflow-hidden max-w-2xl mx-auto p-8 sm:p-12 rounded-3xl border border-border bg-surface shadow-lg space-y-8 print:border-none print:shadow-none print:p-0 print:m-0"
       >
+        <div className="print:hidden">
+          <BorderBeam size={160} duration={12} colorFrom="#10b981" colorTo="#ea580c" />
+        </div>
         {/* Header */}
         <div className="flex items-start justify-between border-b-2 border-primary/20 pb-6">
           <div className="space-y-1">
@@ -212,6 +220,7 @@ function ReceiptDetailInner() {
           This is an official computer-generated receipt issued by Bhatiya Parivar Yuva Committee. For queries, contact treasurer@bhatiyaparivar.com.
         </div>
       </div>
+      </BlurFade>
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { Shield, Lock, CheckCircle2, AlertCircle, Key } from 'lucide-react';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function MemberSecurityPage() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -36,12 +38,14 @@ export default function MemberSecurityPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">Account Security & Access</h1>
-        <p className="text-xs text-text-secondary">
-          Manage your credentials, password, and active session permissions.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">Account Security & Access</h1>
+          <p className="text-xs text-text-secondary">
+            Manage your credentials, password, and active session permissions.
+          </p>
+        </div>
+      </BlurFade>
 
       {status && (
         <div
@@ -114,13 +118,13 @@ export default function MemberSecurityPage() {
           </div>
         </div>
 
-        <button
+        <ShimmerButton
           type="submit"
           disabled={loading}
-          className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-sm transition-all disabled:opacity-50"
+          className="px-6 py-2.5 text-xs font-bold disabled:opacity-50"
         >
           {loading ? 'Updating...' : 'Update Password'}
-        </button>
+        </ShimmerButton>
       </form>
 
       {/* Session Security Card */}

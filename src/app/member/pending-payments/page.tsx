@@ -17,6 +17,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MemberProfile, MonthlyContribution } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function MemberPendingPaymentsPage() {
   const [member, setMember] = useState<MemberProfile | null>(null);
@@ -132,14 +137,18 @@ export default function MemberPendingPaymentsPage() {
       </div>
 
       {/* Outstanding Summary Card */}
-      <div className="p-6 rounded-3xl border border-border bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-surface shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span className="text-xs font-semibold text-text-muted uppercase">Total Outstanding</span>
-          <div className="text-2xl sm:text-3xl font-black text-rose-600 mt-1">₹{totalOutstanding}</div>
-          <p className="text-xs text-text-secondary mt-0.5">
-            {pendingContributions.length} monthly contribution(s) awaiting payment
-          </p>
-        </div>
+      <BlurFade inView>
+        <div className="relative overflow-hidden p-6 rounded-3xl border border-border/80 bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-surface shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <BorderBeam size={140} duration={11} colorFrom="#ea580c" colorTo="#d97706" />
+          <div>
+            <span className="text-xs font-semibold text-text-muted uppercase">Total Outstanding</span>
+            <div className="text-2xl sm:text-3xl font-black text-rose-600 mt-1">
+              ₹<NumberTicker value={totalOutstanding} />
+            </div>
+            <p className="text-xs text-text-secondary mt-0.5">
+              {pendingContributions.length} monthly contribution(s) awaiting payment
+            </p>
+          </div>
 
         {totalOutstanding === 0 && (
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 text-xs font-bold">
@@ -147,7 +156,8 @@ export default function MemberPendingPaymentsPage() {
             <span>Zero Outstanding Dues!</span>
           </div>
         )}
-      </div>
+        </div>
+      </BlurFade>
 
       {/* Pending List */}
       <div className="space-y-4">
@@ -170,50 +180,50 @@ export default function MemberPendingPaymentsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {pendingContributions.map((contrib) => (
-              <div
-                key={contrib.id}
-                className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-4 hover:border-primary/40 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                      Monthly Dues
+            {pendingContributions.map((contrib, idx) => (
+              <BlurFade key={contrib.id} delay={0.05 * idx} inView>
+                <MagicCard className="p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                        Monthly Dues
+                      </span>
+                      <h3 className="text-base font-bold text-text-primary">
+                        {getMonthName(contrib.contribution_month)} {contrib.contribution_year}
+                      </h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                      {contrib.status}
                     </span>
-                    <h3 className="text-base font-bold text-text-primary">
-                      {getMonthName(contrib.contribution_month)} {contrib.contribution_year}
-                    </h3>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                    {contrib.status}
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-surface-subtle text-center text-xs">
-                  <div>
-                    <span className="text-[10px] text-text-muted block">Expected</span>
-                    <strong className="text-text-primary">₹{contrib.expected_amount}</strong>
+                  <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-surface-subtle text-center text-xs">
+                    <div>
+                      <span className="text-[10px] text-text-muted block">Expected</span>
+                      <strong className="text-text-primary">₹{contrib.expected_amount}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-text-muted block">Paid</span>
+                      <strong className="text-emerald-600">₹{contrib.paid_amount}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-text-muted block">Due</span>
+                      <strong className="text-rose-600 font-black">₹{contrib.remaining_amount}</strong>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[10px] text-text-muted block">Paid</span>
-                    <strong className="text-emerald-600">₹{contrib.paid_amount}</strong>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-text-muted block">Due</span>
-                    <strong className="text-rose-600 font-black">₹{contrib.remaining_amount}</strong>
-                  </div>
-                </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-text-muted">Due date: {contrib.due_date}</span>
-                  <button
-                    onClick={() => handleOpenPay(contrib)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-xs transition-transform hover:scale-105 active:scale-95"
-                  >
-                    Pay ₹{contrib.remaining_amount}
-                  </button>
-                </div>
-              </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-[11px] text-text-muted">Due date: {contrib.due_date}</span>
+                    <ShimmerButton
+                      type="button"
+                      onClick={() => handleOpenPay(contrib)}
+                      className="px-4 py-2 text-xs font-bold"
+                    >
+                      Pay ₹{contrib.remaining_amount}
+                    </ShimmerButton>
+                  </div>
+                </MagicCard>
+              </BlurFade>
             ))}
           </div>
         )}

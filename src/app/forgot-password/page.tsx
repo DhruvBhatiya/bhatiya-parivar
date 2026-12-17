@@ -4,6 +4,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -16,8 +20,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen py-16 px-4 flex items-center justify-center">
-      <div className="max-w-md w-full p-8 rounded-3xl border border-border bg-surface shadow-xl space-y-6">
+    <div className="relative min-h-[calc(100vh-4.5rem)] py-16 px-4 flex items-center justify-center overflow-hidden">
+      <DotPattern className="opacity-30 [mask-image:radial-gradient(550px_circle_at_center,white,transparent)] -z-10" />
+      <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+
+      <BlurFade inView className="max-w-md w-full">
+        <div className="relative overflow-hidden w-full p-8 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl space-y-6">
+          <BorderBeam size={130} duration={10} colorFrom="#142B4A" colorTo="#D4A84F" />
         <div className="text-center space-y-2">
           <BhatiyaLogo size="lg" variant="mark" className="mx-auto" />
           <h1 className="text-2xl font-black text-text-primary">Password Recovery</h1>
@@ -56,12 +65,12 @@ export default function ForgotPasswordPage() {
               </div>
             </div>
 
-            <button
+            <ShimmerButton
               type="submit"
-              className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-sm"
+              className="w-full py-2.5 text-xs font-bold"
             >
               Send Reset Instructions
-            </button>
+            </ShimmerButton>
 
             <div className="text-center pt-2">
               <Link href="/login" className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary">
@@ -71,7 +80,8 @@ export default function ForgotPasswordPage() {
             </div>
           </form>
         )}
-      </div>
+        </div>
+      </BlurFade>
     </div>
   );
 }

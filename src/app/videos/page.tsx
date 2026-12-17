@@ -5,6 +5,8 @@ import { Search, Play, Calendar, Eye, AlertCircle, RefreshCw, Filter } from 'luc
 import { Youtube } from '@/components/BrandIcons';
 import VideoModal from '@/components/VideoModal';
 import { YouTubeVideo } from '@/types';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { DotPattern } from '@/components/magicui/dot-pattern';
 
 export default function VideosPage() {
   const [videos, setVideos] = useState<YouTubeVideo[]>([]);
@@ -58,10 +60,12 @@ export default function VideosPage() {
 
   return (
     <div className="py-12 sm:py-20 relative overflow-hidden">
+      <DotPattern className="opacity-20 [mask-image:radial-gradient(600px_circle_at_top,white,transparent)]" />
       <div className="absolute top-10 right-1/4 w-96 h-96 bg-rose-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12 relative z-10">
         {/* Header */}
+        <BlurFade inView>
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-500 border border-rose-500/20">
             <Youtube className="w-3.5 h-3.5 fill-rose-500" />
@@ -76,6 +80,7 @@ export default function VideosPage() {
             Browse through our Bhatiya Parivar YouTube videos, event highlights, speeches, and garba celebrations. Click any video card to stream it instantly in high-definition.
           </p>
         </div>
+        </BlurFade>
 
         {/* Controls: Search Bar & Tags */}
         <div className="space-y-4 p-5 rounded-3xl border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs">

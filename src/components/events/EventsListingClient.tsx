@@ -14,6 +14,11 @@ import {
   Users
 } from 'lucide-react';
 import { EventItem } from '@/types';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { DotPattern } from '@/components/magicui/dot-pattern';
 
 interface EventsListingClientProps {
   initialEvents: EventItem[];
@@ -87,10 +92,13 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
 
   return (
     <div className="py-10 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         {/* Header Hero Section */}
+        <BlurFade inView>
         <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface/90 backdrop-blur-md p-8 sm:p-12 shadow-sm">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-orange-500/15 via-rose-500/10 to-amber-500/10 rounded-full blur-3xl pointer-events-none -z-1" />
+          <DotPattern className="opacity-25 [mask-image:radial-gradient(600px_circle_at_right,white,transparent)]" />
+          <BorderBeam size={140} duration={11} colorFrom="#142B4A" colorTo="#D4A84F" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#D4A84F]/15 via-[#142B4A]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-1" />
 
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
@@ -109,28 +117,31 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
 
           {/* Quick Stats Banner */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 mt-8 border-t border-border">
-            <div className="p-3 rounded-2xl bg-surface-subtle/60 border border-border/60">
-              <div className="text-2xl font-black text-primary">{initialEvents.length}</div>
+            <div className="p-3.5 rounded-2xl bg-surface-subtle/60 border border-border/60">
+              <div className="text-2xl font-black text-primary">
+                <NumberTicker value={initialEvents.length} />
+              </div>
               <div className="text-xs font-medium text-text-muted mt-0.5">Total Events</div>
             </div>
-            <div className="p-3 rounded-2xl bg-surface-subtle/60 border border-border/60">
+            <div className="p-3.5 rounded-2xl bg-surface-subtle/60 border border-border/60">
               <div className="text-2xl font-black text-text-primary">
-                {initialEvents.reduce((acc, ev) => acc + (ev.photoCount || (ev.media?.filter(m => m.mediaType === 'IMAGE').length || 0)), 0)}+
+                <NumberTicker value={initialEvents.reduce((acc, ev) => acc + (ev.photoCount || (ev.media?.filter(m => m.mediaType === 'IMAGE').length || 0)), 0)} />+
               </div>
               <div className="text-xs font-medium text-text-muted mt-0.5">High-Res Photos</div>
             </div>
-            <div className="p-3 rounded-2xl bg-surface-subtle/60 border border-border/60">
+            <div className="p-3.5 rounded-2xl bg-surface-subtle/60 border border-border/60">
               <div className="text-2xl font-black text-text-primary">
-                {initialEvents.reduce((acc, ev) => acc + (ev.videoCount || (ev.media?.filter(m => m.mediaType === 'VIDEO').length || 0)), 0)}
+                <NumberTicker value={initialEvents.reduce((acc, ev) => acc + (ev.videoCount || (ev.media?.filter(m => m.mediaType === 'VIDEO').length || 0)), 0)} />
               </div>
               <div className="text-xs font-medium text-text-muted mt-0.5">Video Highlights</div>
             </div>
-            <div className="p-3 rounded-2xl bg-surface-subtle/60 border border-border/60">
+            <div className="p-3.5 rounded-2xl bg-surface-subtle/60 border border-border/60">
               <div className="text-2xl font-black bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">Google Drive</div>
               <div className="text-xs font-medium text-text-muted mt-0.5">Direct Cloud Sync</div>
             </div>
           </div>
         </div>
+        </BlurFade>
 
         {/* Filters and Search Bar */}
         <div className="p-4 rounded-3xl border border-border/80 bg-surface/90 backdrop-blur-md shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
@@ -209,9 +220,10 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
                   : (event.media?.filter((m) => m.mediaType === 'VIDEO').length || 0);
 
               return (
+                <BlurFade key={event.id} delay={0.04 * (displayedEvents.indexOf(event) % 6)} inView>
+                <MagicCard className="h-full overflow-hidden flex flex-col hover:-translate-y-1.5">
                 <article
-                  key={event.id}
-                  className="group flex flex-col rounded-3xl border border-border/80 bg-surface overflow-hidden shadow-xs hover:shadow-2xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1.5"
+                  className="group flex flex-col h-full"
                 >
                   {/* Event Cover Image */}
                   <Link
@@ -228,8 +240,8 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
                     {/* Date Badge */}
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 dark:bg-black/85 backdrop-blur-md text-text-primary shadow-xs">
-                      <Calendar className="w-3.5 h-3.5 text-primary" />
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#142B4A]/90 text-white backdrop-blur-md border border-white/15 shadow-xs">
+                      <Calendar className="w-3.5 h-3.5 text-[#D4A84F]" />
                       <span>{formatDate(event.eventDate)}</span>
                     </div>
 
@@ -297,6 +309,8 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
                     </div>
                   </div>
                 </article>
+                </MagicCard>
+                </BlurFade>
               );
             })}
           </div>

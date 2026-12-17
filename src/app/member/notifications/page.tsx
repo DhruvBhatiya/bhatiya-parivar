@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { NotificationItem } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export default function MemberNotificationsPage() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -69,12 +70,14 @@ export default function MemberNotificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">Member Notification Center</h1>
-        <p className="text-xs text-text-secondary">
-          Alerts on contribution generation, payment receipts, committee reminders, and announcements.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">Member Notification Center</h1>
+          <p className="text-xs text-text-secondary">
+            Alerts on contribution generation, payment receipts, committee reminders, and announcements.
+          </p>
+        </div>
+      </BlurFade>
 
       <div className="space-y-3">
         {loading ? (

@@ -50,6 +50,11 @@ import BirthdayAdminTab from '@/components/admin/family/BirthdayAdminTab';
 import YuvaCommitteeMembersClient from '@/components/admin/yuva/YuvaCommitteeMembersClient';
 import { YouTubeVideo, Photo, EventItem } from '@/types';
 import { compressImage } from '@/lib/image-compression';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
+import { NumberTicker } from '@/components/magicui/number-ticker';
 
 type TabType =
   | 'manage-events'
@@ -454,8 +459,12 @@ export default function AdminPage() {
   // Login Gate
   if (!isAuthenticated) {
     return (
-      <div className="py-16 sm:py-24 px-4 flex items-center justify-center">
-        <div className="max-w-md w-full p-8 rounded-3xl border border-border bg-surface shadow-2xl space-y-6">
+      <div className="relative min-h-[calc(100vh-4.5rem)] py-16 sm:py-24 px-4 flex items-center justify-center overflow-hidden">
+        <DotPattern className="opacity-30 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)] -z-10" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+        <BlurFade inView className="max-w-md w-full">
+          <div className="relative overflow-hidden w-full p-8 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-2xl space-y-6">
+            <BorderBeam size={140} duration={10} colorFrom="#142B4A" colorTo="#D4A84F" />
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-md">
               <Shield className="w-7 h-7" />
@@ -486,10 +495,10 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <button
+            <ShimmerButton
               type="submit"
               disabled={authLoading}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary-hover shadow-md transition-all duration-200 hover:scale-101 active:scale-99 disabled:opacity-50"
+              className="w-full gap-2 py-3 px-4 font-semibold disabled:opacity-50"
             >
               {authLoading ? (
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -499,23 +508,27 @@ export default function AdminPage() {
                   <span>Authenticate Session</span>
                 </>
               )}
-            </button>
+            </ShimmerButton>
           </form>
 
           <div className="p-3 rounded-xl bg-surface-subtle border border-border text-[11px] text-text-muted text-center leading-relaxed">
             Tip: Default password is <span className="font-mono text-primary font-bold">admin</span>. You can customize this in your <code className="text-text-primary font-mono">.env</code> file under <code className="text-text-primary font-mono">ADMIN_PASSWORD</code>.
           </div>
-        </div>
+          </div>
+        </BlurFade>
       </div>
     );
   }
 
   // Authenticated Admin Dashboard
   return (
-    <div className="py-10 sm:py-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="relative py-8 sm:py-12 overflow-hidden">
+      <DotPattern className="opacity-15 [mask-image:radial-gradient(900px_circle_at_top,white,transparent)] -z-10" />
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         {/* Top Control Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl border border-border bg-surface shadow-xs">
+        <BlurFade inView>
+          <div className="relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xs">
+            <BorderBeam size={150} duration={12} colorFrom="#142B4A" colorTo="#D4A84F" />
           <div className="flex items-center gap-3.5">
             <BhatiyaLogo size="lg" variant="mark" />
             <div>
@@ -544,11 +557,52 @@ export default function AdminPage() {
             </button>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/20 text-rose-600 bg-rose-500/5 hover:bg-rose-500/10 transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/20 text-rose-600 bg-rose-500/5 hover:bg-rose-500/10 transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Log Out</span>
             </button>
+          </div>
+          </div>
+        </BlurFade>
+
+        {/* Studio Quick Stats Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-text-muted uppercase">Events</span>
+              <div className="text-2xl font-black text-text-primary mt-0.5"><NumberTicker value={events.length} /></div>
+            </div>
+            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+              <Calendar className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-text-muted uppercase">YouTube Videos</span>
+              <div className="text-2xl font-black text-rose-600 mt-0.5"><NumberTicker value={videos.length} /></div>
+            </div>
+            <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 flex items-center justify-center">
+              <Video className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-text-muted uppercase">Gallery Photos</span>
+              <div className="text-2xl font-black text-amber-600 mt-0.5"><NumberTicker value={photos.length} /></div>
+            </div>
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+              <ImageIcon className="w-5 h-5" />
+            </div>
+          </div>
+          <div className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex items-center justify-between">
+            <div>
+              <span className="text-[11px] font-semibold text-text-muted uppercase">Cloud Sync</span>
+              <div className="text-sm font-bold text-emerald-600 mt-1">{isDriveConnected ? 'Drive Connected' : 'Local / Auto'}</div>
+            </div>
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+              <Cloud className="w-5 h-5" />
+            </div>
           </div>
         </div>
 

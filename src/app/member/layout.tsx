@@ -19,8 +19,11 @@ import {
   AlertTriangle,
   CheckCircle2,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { MemberProfile } from '@/types/yuva';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { BorderBeam } from '@/components/magicui/border-beam';
 
 const memberNavItems = [
   { label: 'Dashboard', href: '/member/dashboard', icon: LayoutDashboard },
@@ -110,10 +113,12 @@ function MemberPortalInner({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="relative min-h-screen bg-background overflow-hidden">
+      <DotPattern className="opacity-20 [mask-image:radial-gradient(800px_circle_at_top,white,transparent)] -z-10" />
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
         {/* Top Control Bar for Member Portal */}
-        <div className="flex items-center justify-between gap-4 p-4 sm:p-5 rounded-3xl border border-border bg-surface shadow-xs mb-8">
+        <div className="relative overflow-hidden flex items-center justify-between gap-4 p-4 sm:p-5 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xs mb-8">
+          <BorderBeam size={140} duration={12} colorFrom="#142B4A" colorTo="#D4A84F" />
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -199,17 +204,24 @@ function MemberPortalInner({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
+                    className={`relative flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-sm'
+                        ? 'text-white'
                         : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    {isActive && (
+                      <motion.span
+                        layoutId="member-sidebar-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-2xl bg-[#142B4A] shadow-sm -z-10"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-2.5">
                       <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-text-muted'}`} />
                       <span>{item.label}</span>
                     </div>
-                    <ChevronRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-text-muted'}`} />
+                    <ChevronRight className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-text-muted'}`} />
                   </Link>
                 );
               })}
@@ -237,7 +249,7 @@ function MemberPortalInner({ children }: { children: React.ReactNode }) {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                       isActive
-                        ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-sm'
+                        ? 'bg-[#142B4A] text-white shadow-sm'
                         : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
                     }`}
                   >

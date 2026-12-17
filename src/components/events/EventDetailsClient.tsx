@@ -17,6 +17,8 @@ import {
   Maximize2
 } from 'lucide-react';
 import { EventItem, EventMedia } from '@/types';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
 
 interface EventDetailsClientProps {
   event: EventItem;
@@ -93,7 +95,7 @@ export default function EventDetailsClient({ event }: EventDetailsClientProps) {
 
   return (
     <div className="py-8 sm:py-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         {/* Navigation Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-text-secondary">
           <Link href="/" className="hover:text-primary transition-colors">
@@ -110,7 +112,9 @@ export default function EventDetailsClient({ event }: EventDetailsClientProps) {
         </nav>
 
         {/* Hero Banner Header */}
-        <div className="rounded-3xl border border-border bg-surface overflow-hidden shadow-xs">
+        <BlurFade inView>
+        <div className="relative rounded-3xl border border-border bg-surface overflow-hidden shadow-xs">
+          <BorderBeam size={140} duration={11} colorFrom="#ea580c" colorTo="#d97706" />
           <div className="relative aspect-21/9 min-h-[260px] sm:min-h-[360px] w-full bg-surface-subtle">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -176,6 +180,7 @@ export default function EventDetailsClient({ event }: EventDetailsClientProps) {
             </div>
           </div>
         </div>
+        </BlurFade>
 
         {/* Photo Gallery Section */}
         {photos.length > 0 && (

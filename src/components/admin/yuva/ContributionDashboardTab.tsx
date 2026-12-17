@@ -20,6 +20,9 @@ import {
 } from 'lucide-react';
 import { MonthlyContribution, MemberProfile } from '@/types/yuva';
 import { useToast } from '@/components/Toast';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export default function ContributionDashboardTab() {
   const { showToast } = useToast();
@@ -175,43 +178,46 @@ export default function ContributionDashboardTab() {
   return (
     <div className="space-y-6">
       {/* Financial Health Summary Cards */}
+      <BlurFade inView>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
           <span className="text-[10px] font-bold text-text-muted uppercase">Expected ({monthName})</span>
-          <div className="text-xl font-black text-text-primary">₹{periodExpected}</div>
+          <div className="text-xl font-black text-text-primary">₹<NumberTicker value={periodExpected} /></div>
           <span className="text-[10px] text-text-secondary">{contributions.length} members</span>
         </div>
 
         <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
           <span className="text-[10px] font-bold text-text-muted uppercase">Collected ({monthName})</span>
-          <div className="text-xl font-black text-emerald-600">₹{periodCollected}</div>
+          <div className="text-xl font-black text-emerald-600">₹<NumberTicker value={periodCollected} /></div>
           <span className="text-[10px] text-emerald-600">Verified received</span>
         </div>
 
         <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
           <span className="text-[10px] font-bold text-text-muted uppercase">Pending ({monthName})</span>
-          <div className="text-xl font-black text-rose-600">₹{periodPending}</div>
+          <div className="text-xl font-black text-rose-600">₹<NumberTicker value={periodPending} /></div>
           <span className="text-[10px] text-rose-600">Awaiting dues</span>
         </div>
 
         <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
           <span className="text-[10px] font-bold text-text-muted uppercase">Yearly Collected</span>
-          <div className="text-xl font-black text-emerald-700">₹{summary?.totalCollected || 0}</div>
+          <div className="text-xl font-black text-emerald-700">₹<NumberTicker value={summary?.totalCollected || 0} /></div>
           <span className="text-[10px] text-text-secondary">Year {selectedYear}</span>
         </div>
 
         <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
           <span className="text-[10px] font-bold text-text-muted uppercase">Approved Expenses</span>
-          <div className="text-xl font-black text-rose-700">₹{summary?.totalExpenses || 0}</div>
+          <div className="text-xl font-black text-rose-700">₹<NumberTicker value={summary?.totalExpenses || 0} /></div>
           <span className="text-[10px] text-text-secondary">Audited social costs</span>
         </div>
 
-        <div className="p-4 rounded-3xl border border-border bg-surface shadow-xs space-y-1">
+        <div className="relative overflow-hidden p-4 rounded-3xl border border-primary/30 bg-surface shadow-xs space-y-1">
+          <BorderBeam size={80} duration={8} colorFrom="#10b981" colorTo="#ea580c" />
           <span className="text-[10px] font-bold text-text-muted uppercase">Available Balance</span>
-          <div className="text-xl font-black text-primary">₹{summary?.availableBalance || 0}</div>
+          <div className="text-xl font-black text-primary">₹<NumberTicker value={summary?.availableBalance || 0} /></div>
           <span className="text-[10px] text-emerald-600 font-bold">Ledger Balance</span>
         </div>
       </div>
+      </BlurFade>
 
       {/* Control Bar: Month/Year selector & Action buttons */}
       <div className="p-5 rounded-3xl border border-border bg-surface shadow-xs space-y-4">

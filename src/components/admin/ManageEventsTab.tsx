@@ -18,6 +18,9 @@ import {
 } from 'lucide-react';
 import { EventItem } from '@/types';
 import { useToast } from '@/components/Toast';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 interface ManageEventsTabProps {
   events: EventItem[];
@@ -98,13 +101,14 @@ export default function ManageEventsTab({
           </p>
         </div>
 
-        <button
+        <ShimmerButton
+          type="button"
           onClick={onCreateNew}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-primary hover:bg-primary-hover shadow-md shadow-primary/20 transition-all hover:scale-102 shrink-0"
+          className="gap-2 px-4 py-2.5 text-xs font-bold shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Event</span>
-        </button>
+        </ShimmerButton>
       </div>
 
       {/* Search Input */}
@@ -122,7 +126,7 @@ export default function ManageEventsTab({
       {/* Events List */}
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
-          {filtered.map((event) => {
+          {filtered.map((event, idx) => {
             const photoCount =
               event.photoCount !== undefined
                 ? event.photoCount
@@ -134,10 +138,9 @@ export default function ManageEventsTab({
                 : (event.media?.filter((m) => m.mediaType === 'VIDEO').length || 0);
 
             return (
-              <div
-                key={event.id}
-                className="p-5 rounded-3xl border border-border bg-surface shadow-xs hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
-              >
+              <BlurFade key={event.id} delay={0.03 * Math.min(idx, 8)} inView>
+                <MagicCard className="p-5">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div className="flex items-start sm:items-center gap-4">
                   {/* Thumbnail */}
                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-surface-subtle shrink-0 border border-border">
@@ -240,8 +243,10 @@ export default function ManageEventsTab({
                     <Trash2 className="w-4 h-4" />
                     <span>Delete</span>
                   </button>
+                  </div>
                 </div>
-              </div>
+                </MagicCard>
+              </BlurFade>
             );
           })}
         </div>

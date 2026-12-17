@@ -19,6 +19,12 @@ import {
 } from 'lucide-react';
 import { getContributionSettings } from '@/lib/yuva-db';
 import { listPublicYuvaCommitteeMembers } from '@/lib/yuva-committee-db';
+import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { NumberTicker } from '@/components/magicui/number-ticker';
+import { ShimmerLink } from '@/components/magicui/shimmer-button';
 
 export const metadata: Metadata = {
   title: 'Yuva Committee | Bhatiya Parivar',
@@ -41,16 +47,23 @@ export default async function YuvaCommitteePage() {
 
   return (
     <div className="min-h-screen py-10 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-16 sm:space-y-24">
         {/* Hero Section */}
-        <div className="relative rounded-3xl overflow-hidden border border-border bg-gradient-to-br from-orange-500/5 via-amber-500/5 to-surface p-8 sm:p-12 lg:p-16 text-center space-y-6 shadow-sm">
+        <BlurFade inView>
+        <div className="relative rounded-3xl overflow-hidden border border-border bg-gradient-to-br from-[#FAF8F2] via-white to-[#E8EDF3]/50 dark:from-[#112238] dark:via-[#142B4A] dark:to-[#0A1524] p-8 sm:p-12 lg:p-16 text-center space-y-6 shadow-sm">
+          <AnimatedGridPattern
+            numSquares={24}
+            maxOpacity={0.12}
+            className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)] -z-10"
+          />
+          <BorderBeam size={140} duration={11} colorFrom="#142B4A" colorTo="#D4A84F" />
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-primary/10 text-primary border border-primary/20">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Youth Leadership & Community Empowerment</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-text-primary tracking-tight max-w-4xl mx-auto leading-tight">
-            Bhatiya Parivar <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600">Yuva Committee</span>
+            Bhatiya Parivar <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#142B4A] via-[#1D3B61] to-[#D4A84F] dark:from-[#F8FAFC] dark:to-[#D4A84F]">Yuva Committee</span>
           </h1>
 
           <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
@@ -58,13 +71,13 @@ export default async function YuvaCommitteePage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link
+            <ShimmerLink
               href="/signup"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-md shadow-orange-600/20 hover:shadow-orange-600/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="gap-2 text-sm font-bold"
             >
               <Users className="w-4 h-4" />
               <span>Join Yuva Committee</span>
-            </Link>
+            </ShimmerLink>
 
             <Link
               href="/contributions"
@@ -77,32 +90,41 @@ export default async function YuvaCommitteePage() {
 
           {/* Key Metric Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-border/80 max-w-4xl mx-auto text-left">
-            <div className="p-4 rounded-2xl bg-surface/80 border border-border">
+            <div className="p-4 rounded-2xl bg-surface/85 border border-border backdrop-blur-xs">
               <span className="text-xs font-semibold text-text-muted uppercase">Active Members</span>
-              <div className="text-2xl sm:text-3xl font-black text-text-primary mt-1">{totalMembers}</div>
+              <div className="text-2xl sm:text-3xl font-black text-text-primary mt-1">
+                <NumberTicker value={totalMembers} />
+              </div>
               <span className="text-[11px] text-emerald-600 font-medium">Verified Parivar Youth</span>
             </div>
-            <div className="p-4 rounded-2xl bg-surface/80 border border-border">
+            <div className="p-4 rounded-2xl bg-surface/85 border border-border backdrop-blur-xs">
               <span className="text-xs font-semibold text-text-muted uppercase">Monthly Dues</span>
-              <div className="text-2xl sm:text-3xl font-black text-primary mt-1">₹{settings.amount}</div>
+              <div className="text-2xl sm:text-3xl font-black text-primary mt-1">
+                ₹<NumberTicker value={settings.amount} />
+              </div>
               <span className="text-[11px] text-text-secondary font-medium">Per Member / Month</span>
             </div>
-            <div className="p-4 rounded-2xl bg-surface/80 border border-border">
+            <div className="p-4 rounded-2xl bg-surface/85 border border-border backdrop-blur-xs">
               <span className="text-xs font-semibold text-text-muted uppercase">Annual Fund Goal</span>
-              <div className="text-2xl sm:text-3xl font-black text-amber-600 mt-1">₹{totalMembers * settings.amount * 12}</div>
+              <div className="text-2xl sm:text-3xl font-black text-amber-600 mt-1">
+                ₹<NumberTicker value={totalMembers * settings.amount * 12} />
+              </div>
               <span className="text-[11px] text-text-secondary font-medium">100% Social Initiatives</span>
             </div>
-            <div className="p-4 rounded-2xl bg-surface/80 border border-border">
+            <div className="p-4 rounded-2xl bg-surface/85 border border-border backdrop-blur-xs">
               <span className="text-xs font-semibold text-text-muted uppercase">Fund Transparency</span>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">100%</div>
+              <div className="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">
+                <NumberTicker value={100} />%
+              </div>
               <span className="text-[11px] text-emerald-600 font-medium">Audited & Digital Receipts</span>
             </div>
           </div>
         </div>
+        </BlurFade>
 
         {/* Vision & Mission Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <div className="p-8 rounded-3xl border border-border bg-surface shadow-xs space-y-4 hover:border-primary/40 transition-colors">
+          <MagicCard className="p-8 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold">
               <Target className="w-6 h-6" />
             </div>
@@ -110,9 +132,9 @@ export default async function YuvaCommitteePage() {
             <p className="text-sm text-text-secondary leading-relaxed">
               To build an empowered, interconnected community network where every youth finds mentorship, opportunities, and cultural solidarity.
             </p>
-          </div>
+          </MagicCard>
 
-          <div className="p-8 rounded-3xl border border-border bg-surface shadow-xs space-y-4 hover:border-primary/40 transition-colors">
+          <MagicCard className="p-8 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
               <HeartHandshake className="w-6 h-6" />
             </div>
@@ -120,9 +142,9 @@ export default async function YuvaCommitteePage() {
             <p className="text-sm text-text-secondary leading-relaxed">
               Promote social welfare, organize youth sports tournaments, assist underprivileged parivar families, and maintain complete financial accountability.
             </p>
-          </div>
+          </MagicCard>
 
-          <div className="p-8 rounded-3xl border border-border bg-surface shadow-xs space-y-4 hover:border-primary/40 transition-colors">
+          <MagicCard className="p-8 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
               <ShieldCheck className="w-6 h-6" />
             </div>
@@ -130,7 +152,7 @@ export default async function YuvaCommitteePage() {
             <p className="text-sm text-text-secondary leading-relaxed">
               Every ₹50 monthly contribution is digitally accounted for with instant GST-ready digital receipts, transparent expenses, and regular community audits.
             </p>
-          </div>
+          </MagicCard>
         </div>
 
         {/* Committee Activities */}
@@ -165,13 +187,13 @@ export default async function YuvaCommitteePage() {
                 tag: 'Social Welfare',
               },
             ].map((activity, idx) => (
-              <div key={idx} className="p-6 rounded-3xl border border-border bg-surface hover:shadow-md transition-all space-y-3">
+              <MagicCard key={idx} className="p-6 space-y-3">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">
                   {activity.tag}
                 </span>
                 <h3 className="text-base font-bold text-text-primary">{activity.title}</h3>
                 <p className="text-xs text-text-secondary leading-relaxed">{activity.desc}</p>
-              </div>
+              </MagicCard>
             ))}
           </div>
         </div>
@@ -202,10 +224,10 @@ export default async function YuvaCommitteePage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {activeLeaders.map((leader) => (
-                <div
-                  key={leader.id}
-                  className="group rounded-3xl border border-border bg-surface overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col"
+              {activeLeaders.map((leader, idx) => (
+                <BlurFade key={leader.id} delay={0.05 * idx} inView>
+                <MagicCard
+                  className="group overflow-hidden flex flex-col h-full"
                 >
                   <div className="relative aspect-square w-full bg-surface-subtle overflow-hidden flex items-center justify-center">
                     <span className="text-5xl font-black text-primary/30">
@@ -229,7 +251,8 @@ export default async function YuvaCommitteePage() {
                       <span className="font-semibold text-emerald-600 text-[11px]">Active</span>
                     </div>
                   </div>
-                </div>
+                </MagicCard>
+                </BlurFade>
               ))}
             </div>
           )}

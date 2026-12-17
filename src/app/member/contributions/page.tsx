@@ -12,6 +12,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { MonthlyContribution } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export default function MemberContributionsPage() {
   const [contributions, setContributions] = useState<MonthlyContribution[]>([]);
@@ -53,12 +54,14 @@ export default function MemberContributionsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">My Monthly Contributions</h1>
-        <p className="text-xs text-text-secondary">
-          Track your ₹50 monthly contribution dues and payment verification status.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">My Monthly Contributions</h1>
+          <p className="text-xs text-text-secondary">
+            Track your ₹50 monthly contribution dues and payment verification status.
+          </p>
+        </div>
+      </BlurFade>
 
       {/* Filter Bar */}
       <div className="p-4 rounded-2xl border border-border bg-surface shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
