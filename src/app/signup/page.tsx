@@ -16,6 +16,10 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -84,8 +88,14 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen py-12 sm:py-20 px-4 sm:px-6 flex items-center justify-center">
-      <div className="max-w-xl w-full p-8 sm:p-10 rounded-3xl border border-border bg-surface shadow-2xl space-y-6">
+    <div className="relative min-h-[calc(100vh-4.5rem)] py-12 sm:py-20 px-4 sm:px-6 flex items-center justify-center overflow-hidden">
+      <DotPattern className="opacity-30 [mask-image:radial-gradient(650px_circle_at_center,white,transparent)] -z-10" />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+
+      <BlurFade inView className="max-w-xl w-full">
+        <div className="relative overflow-hidden w-full p-8 sm:p-10 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-2xl space-y-6">
+          <BorderBeam size={160} duration={11} colorFrom="#142B4A" colorTo="#D4A84F" />
         <div className="text-center space-y-2">
           <BhatiyaLogo size="lg" variant="mark" className="mx-auto" />
           <h1 className="text-2xl sm:text-3xl font-black text-text-primary">
@@ -220,10 +230,10 @@ export default function SignupPage() {
             </span>
           </div>
 
-          <button
+          <ShimmerButton
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-md shadow-orange-600/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all hover:scale-[1.01]"
+            className="w-full py-3 text-xs font-bold disabled:opacity-50 gap-2"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -233,7 +243,7 @@ export default function SignupPage() {
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
-          </button>
+          </ShimmerButton>
         </form>
 
         <div className="text-center text-xs text-text-secondary pt-2 border-t border-border">
@@ -242,7 +252,8 @@ export default function SignupPage() {
             Member Login
           </Link>
         </div>
-      </div>
+        </div>
+      </BlurFade>
     </div>
   );
 }

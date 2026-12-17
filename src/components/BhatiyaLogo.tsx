@@ -43,27 +43,27 @@ export default function BhatiyaLogo({
   // 3. The sacred arch of protective togetherness & prosperity
   const Emblem = (
     <div
-      className={`relative ${markDimensions} rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-600 to-rose-600 p-0.5 shadow-md shadow-orange-500/20 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105`}
+      className={`relative ${markDimensions} rounded-2xl bg-gradient-to-tr from-[#142B4A] via-[#1D3B61] to-[#D4A84F] p-0.5 shadow-md shadow-[#142B4A]/20 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105`}
     >
-      <div className="w-full h-full bg-white dark:bg-slate-900 rounded-[14px] flex items-center justify-center p-1.5 overflow-hidden relative">
+      <div className="w-full h-full bg-white dark:bg-[#0A1524] rounded-[14px] flex items-center justify-center p-1.5 overflow-hidden relative">
         {/* Subtle background glow */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/10 via-orange-500/10 to-rose-500/15 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#D4A84F]/10 via-transparent to-[#142B4A]/10 pointer-events-none" />
 
         <svg
           viewBox="0 0 100 100"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full text-orange-600 drop-shadow-xs"
+          className="w-full h-full text-[#142B4A] drop-shadow-xs"
         >
           <defs>
             <linearGradient id="bpGradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ea580c" />
-              <stop offset="50%" stopColor="#dc2626" />
-              <stop offset="100%" stopColor="#b91c1c" />
+              <stop offset="0%" stopColor="#142B4A" />
+              <stop offset="60%" stopColor="#1D3B61" />
+              <stop offset="100%" stopColor="#142B4A" />
             </linearGradient>
             <linearGradient id="bpGradGold" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#fbbf24" />
+              <stop offset="0%" stopColor="#C58A24" />
+              <stop offset="100%" stopColor="#D4A84F" />
             </linearGradient>
           </defs>
 
@@ -135,8 +135,8 @@ export default function BhatiyaLogo({
             <span className={`font-semibold tracking-wider text-text-muted uppercase ${subtextSize}`}>
               Ekta • Sanskruti • Gaurav
             </span>
-            <span className="w-1 h-1 rounded-full bg-orange-500 inline-block" />
-            <span className={`font-bold text-orange-600 ${subtextSize}`}>
+            <span className="w-1 h-1 rounded-full bg-[#D4A84F] inline-block" />
+            <span className={`font-bold text-[#D4A84F] ${subtextSize}`}>
               પરિવાર
             </span>
           </div>

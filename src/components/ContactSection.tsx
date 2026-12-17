@@ -4,6 +4,10 @@ import React, { useState } from 'react';
 import { Mail, MapPin, Send, MessageSquare } from 'lucide-react';
 import { Youtube } from './BrandIcons';
 import { useToast } from './Toast';
+import { BlurFade } from './magicui/blur-fade';
+import { MagicCard } from './magicui/magic-card';
+import { BorderBeam } from './magicui/border-beam';
+import { ShimmerButton } from './magicui/shimmer-button';
 
 export default function ContactSection() {
   const { showToast } = useToast();
@@ -34,10 +38,10 @@ export default function ContactSection() {
     <section id="contact" className="py-24 border-t border-border bg-surface/30 relative overflow-hidden">
       <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Direct Info */}
-          <div className="lg:col-span-5 space-y-6">
+          <BlurFade inView className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Let&apos;s Connect</span>
@@ -52,50 +56,57 @@ export default function ContactSection() {
             </p>
 
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-4 p-4 rounded-2xl border border-border/80 bg-surface/80 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200">
-                <div className="w-11 h-11 rounded-xl bg-orange-500/10 text-primary flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-text-muted font-medium">Direct Committee Email</div>
-                  <a
-                    href="mailto:contact@dhruvbhatiya.com"
-                    className="text-sm font-bold text-text-primary hover:text-primary transition-colors"
-                  >
-                    contact@dhruvbhatiya.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-4 rounded-2xl border border-border/80 bg-surface/80 shadow-xs hover:border-rose-500/40 hover:shadow-md transition-all duration-200">
-                <div className="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
-                  <Youtube className="w-5 h-5 fill-rose-500" />
-                </div>
-                <div>
-                  <div className="text-xs text-text-muted font-medium">YouTube Channel & Media</div>
-                  <div className="text-sm font-bold text-text-primary">
-                    Bhatiya Parivar Media Hub
+              <MagicCard className="rounded-2xl">
+                <div className="flex items-center gap-4 p-4">
+                  <div className="w-11 h-11 rounded-xl bg-orange-500/10 text-primary flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-text-muted font-medium">Direct Committee Email</div>
+                    <a
+                      href="mailto:contact@dhruvbhatiya.com"
+                      className="text-sm font-bold text-text-primary hover:text-primary transition-colors"
+                    >
+                      contact@dhruvbhatiya.com
+                    </a>
                   </div>
                 </div>
-              </div>
+              </MagicCard>
 
-              <div className="flex items-center gap-4 p-4 rounded-2xl border border-border/80 bg-surface/80 shadow-xs hover:border-amber-500/40 hover:shadow-md transition-all duration-200">
-                <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-text-muted font-medium">Headquarters & Sammelan Zone</div>
-                  <div className="text-sm font-bold text-text-primary">
-                    Gujarat, India (Parivar Worldwide)
+              <MagicCard className="rounded-2xl">
+                <div className="flex items-center gap-4 p-4">
+                  <div className="w-11 h-11 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+                    <Youtube className="w-5 h-5 fill-rose-500" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-text-muted font-medium">YouTube Channel & Media</div>
+                    <div className="text-sm font-bold text-text-primary">
+                      Bhatiya Parivar Media Hub
+                    </div>
                   </div>
                 </div>
-              </div>
+              </MagicCard>
+
+              <MagicCard className="rounded-2xl">
+                <div className="flex items-center gap-4 p-4">
+                  <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-text-muted font-medium">Headquarters & Sammelan Zone</div>
+                    <div className="text-sm font-bold text-text-primary">
+                      Gujarat, India (Parivar Worldwide)
+                    </div>
+                  </div>
+                </div>
+              </MagicCard>
             </div>
-          </div>
+          </BlurFade>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
+          <BlurFade delay={0.1} inView className="lg:col-span-7">
             <div className="p-7 sm:p-10 rounded-3xl border border-border/80 bg-surface shadow-xl relative overflow-hidden backdrop-blur-md">
+              <BorderBeam size={140} duration={11} colorFrom="#ea580c" colorTo="#d97706" />
               <h3 className="text-2xl font-black text-text-primary tracking-tight mb-2">
                 Send a Message
               </h3>
@@ -161,10 +172,10 @@ export default function ContactSection() {
                   />
                 </div>
 
-                <button
+                <ShimmerButton
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl font-bold text-white bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 hover:from-orange-700 hover:via-amber-700 hover:to-rose-700 shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                  className="w-full py-3.5 px-6 font-bold gap-2 disabled:opacity-50"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -174,10 +185,10 @@ export default function ContactSection() {
                       <span>Send Message</span>
                     </>
                   )}
-                </button>
+                </ShimmerButton>
               </form>
             </div>
-          </div>
+          </BlurFade>
         </div>
       </div>
     </section>

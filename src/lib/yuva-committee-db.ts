@@ -22,8 +22,48 @@ export interface PublicYuvaCommitteeMember {
 }
 
 /**
+ * Configurable designation hierarchy for Yuva Committee members.
+ * Lower number = higher rank. Unknown designations fall back to 999.
+ */
+export const DESIGNATION_PRIORITY: Record<string, number> = {
+  president: 1,
+  'vice president': 2,
+  'general secretary': 3,
+  secretary: 4,
+  treasurer: 5,
+  'joint secretary': 6,
+  'committee head': 7,
+  'committee member': 8,
+  member: 9,
+};
+
+export function getDesignationPriority(designation: string | null | undefined): number {
+  const normalized = (designation || '').trim().toLowerCase();
+  return DESIGNATION_PRIORITY[normalized] ?? 999;
+}
+
+export function sortCommitteeMembersByHierarchy<
+  T extends { full_name: string; designation: string }
+>(members: T[]): T[] {
+  return [...members].sort((a, b) => {
+    const rankA = getDesignationPriority(a.designation);
+    const rankB = getDesignationPriority(b.designation);
+    if (rankA !== rankB) return rankA - rankB;
+    return (a.full_name || '').localeCompare(b.full_name || '', undefined, {
+      sensitivity: 'base',
+    });
+  });
+}
+
+function isDummyCommitteeRecord(fullName: string | null | undefined): boolean {
+  const normalized = (fullName || '').trim().toLowerCase();
+  return normalized === 'dummy member 1' || normalized === 'dummy member 2';
+}
+
+/**
  * Public-safe list of active Yuva Committee members from Supabase.
- * Strictly omits private mobile and email fields, and excludes dummy seed records.
+ * Strictly omits private mobile and email fields, excludes dummy records,
+ * and sorts by descending designation hierarchy then alphabetically.
  */
 export async function listPublicYuvaCommitteeMembers(): Promise<PublicYuvaCommitteeMember[]> {
   if (!isSupabaseConfigured()) return [];
@@ -31,29 +71,31 @@ export async function listPublicYuvaCommitteeMembers(): Promise<PublicYuvaCommit
   const { data, error } = await supabase
     .from('yuva_committee_members')
     .select('id, full_name, designation, joining_date')
-    .eq('is_active', true)
-    .order('created_at', { ascending: true });
+    .eq('is_active', true);
 
   if (error) return [];
 
-  return (data || []) as PublicYuvaCommitteeMember[];
+  const genuine = ((data || []) as PublicYuvaCommitteeMember[]).filter(
+    (m) => !isDummyCommitteeRecord(m.full_name)
+  );
+  return sortCommitteeMembersByHierarchy(genuine);
 }
 
 export async function listYuvaCommitteeMembers(): Promise<YuvaCommitteeMember[]> {
   const supabase = ensureSupabase();
   const { data, error } = await supabase
     .from('yuva_committee_members')
-    .select('*')
-    .order('created_at', { ascending: true });
+    .select('*');
 
   if (error) throw new Error(error.message);
 
-  return ((data || []) as Array<YuvaCommitteeMember & { monthly_contribution: string | number }>).map(
+  const mapped = ((data || []) as Array<YuvaCommitteeMember & { monthly_contribution: string | number }>).map(
     (row) => ({
       ...row,
       monthly_contribution: Number(row.monthly_contribution ?? 50),
     })
   );
+  return sortCommitteeMembersByHierarchy(mapped);
 }
 
 export async function createYuvaCommitteeMember(

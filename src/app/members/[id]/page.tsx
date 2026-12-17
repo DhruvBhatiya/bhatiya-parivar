@@ -14,6 +14,9 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { getMemberById } from '@/lib/yuva-db';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { DotPattern } from '@/components/magicui/dot-pattern';
 
 interface MemberPageProps {
   params: Promise<{ id: string }>;
@@ -47,7 +50,7 @@ export default async function MemberDetailPage({ params }: MemberPageProps) {
 
   return (
     <div className="min-h-screen py-10 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Back Link */}
         <Link
           href="/members"
@@ -58,14 +61,17 @@ export default async function MemberDetailPage({ params }: MemberPageProps) {
         </Link>
 
         {/* Profile Card */}
-        <div className="rounded-3xl border border-border bg-surface overflow-hidden shadow-sm">
-          {/* Cover Header Banner */}
-          <div className="h-40 sm:h-48 bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 relative">
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-md text-white border border-white/30 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Verified Committee Member</span>
+        <BlurFade inView>
+          <div className="relative rounded-3xl border border-border/80 bg-surface overflow-hidden shadow-sm">
+            <BorderBeam size={160} duration={12} colorFrom="#ea580c" colorTo="#d97706" />
+            {/* Cover Header Banner */}
+            <div className="h-40 sm:h-48 bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 relative overflow-hidden">
+              <DotPattern className="opacity-20 text-white [mask-image:radial-gradient(400px_circle_at_left,white,transparent)]" />
+              <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-md text-white border border-white/30 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                <span>Verified Committee Member</span>
+              </div>
             </div>
-          </div>
 
           <div className="px-6 sm:px-10 pb-10 space-y-8">
             {/* Avatar & Key Header Info */}
@@ -165,7 +171,8 @@ export default async function MemberDetailPage({ params }: MemberPageProps) {
               </div>
             )}
           </div>
-        </div>
+          </div>
+        </BlurFade>
       </div>
     </div>
   );

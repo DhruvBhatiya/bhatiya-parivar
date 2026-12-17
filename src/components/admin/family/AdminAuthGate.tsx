@@ -4,6 +4,10 @@ import React, { useEffect, useState } from 'react';
 import { Lock, Shield, ArrowRight } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { useToast } from '@/components/Toast';
+import { DotPattern } from '@/components/magicui/dot-pattern';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function AdminAuthGate({ children }: { children: React.ReactNode }) {
   const { showToast } = useToast();
@@ -51,8 +55,11 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
 
   if (!authenticated) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md p-8 rounded-3xl border border-border bg-surface shadow-lg space-y-6">
+      <div className="relative min-h-[75vh] flex items-center justify-center px-4 py-12 overflow-hidden">
+        <DotPattern className="opacity-25 [mask-image:radial-gradient(550px_circle_at_center,white,transparent)] -z-10" />
+        <BlurFade inView className="w-full max-w-md">
+          <div className="relative overflow-hidden w-full p-8 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl space-y-6">
+            <BorderBeam size={130} duration={10} colorFrom="#142B4A" colorTo="#D4A84F" />
           <div className="flex flex-col items-center text-center space-y-3">
             <BhatiyaLogo size="lg" variant="mark" />
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
@@ -84,16 +91,17 @@ export default function AdminAuthGate({ children }: { children: React.ReactNode 
               </div>
             </div>
 
-            <button
+            <ShimmerButton
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full gap-2 py-2.5 px-4 text-sm font-bold disabled:opacity-60"
             >
               <span>{loading ? 'Verifying...' : 'Unlock Family Management'}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </ShimmerButton>
           </form>
-        </div>
+          </div>
+        </BlurFade>
       </div>
     );
   }

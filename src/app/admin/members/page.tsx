@@ -4,21 +4,24 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import ManageMembersTab from '@/components/admin/yuva/ManageMembersTab';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export default function AdminMembersPage() {
   return (
-    <div className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="py-10 sm:py-14 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
       <div className="flex items-center justify-between">
         <Link
           href="/admin"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Admin Studio</span>
         </Link>
       </div>
 
-      <ManageMembersTab />
+      <BlurFade inView>
+        <ManageMembersTab />
+      </BlurFade>
     </div>
   );
 }

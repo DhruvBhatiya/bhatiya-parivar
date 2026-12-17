@@ -12,6 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PaymentTransaction } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { MagicCard } from '@/components/magicui/magic-card';
 
 export default function MemberReceiptsPage() {
   const [transactions, setTransactions] = useState<PaymentTransaction[]>([]);
@@ -40,12 +42,14 @@ export default function MemberReceiptsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">Digital Contribution Receipts</h1>
-        <p className="text-xs text-text-secondary">
-          Download, save as PDF, or print official payment receipts with unique receipt numbers and committee verification.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">Digital Contribution Receipts</h1>
+          <p className="text-xs text-text-secondary">
+            Download, save as PDF, or print official payment receipts with unique receipt numbers and committee verification.
+          </p>
+        </div>
+      </BlurFade>
 
       {loading ? (
         <div className="py-16 text-center text-xs text-text-muted">Loading receipts...</div>
@@ -59,11 +63,9 @@ export default function MemberReceiptsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {transactions.map((txn) => (
-            <div
-              key={txn.id}
-              className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-4 hover:border-primary/40 transition-colors flex flex-col justify-between"
-            >
+          {transactions.map((txn, idx) => (
+            <BlurFade key={txn.id} delay={0.04 * idx} inView>
+              <MagicCard className="p-6 h-full flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b border-border">
                   <div>
@@ -108,7 +110,8 @@ export default function MemberReceiptsPage() {
                   <span>View / Print PDF</span>
                 </Link>
               </div>
-            </div>
+              </MagicCard>
+            </BlurFade>
           ))}
         </div>
       )}

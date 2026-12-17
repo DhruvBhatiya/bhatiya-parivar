@@ -11,6 +11,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { PaymentTransaction } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export default function MemberPaymentHistoryPage() {
   const [transactions, setTransactions] = useState<PaymentTransaction[]>([]);
@@ -39,12 +40,14 @@ export default function MemberPaymentHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">Payment History & Ledger</h1>
-        <p className="text-xs text-text-secondary">
-          Complete log of all verified contribution payments and generated receipt numbers.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">Payment History & Ledger</h1>
+          <p className="text-xs text-text-secondary">
+            Complete log of all verified contribution payments and generated receipt numbers.
+          </p>
+        </div>
+      </BlurFade>
 
       <div className="rounded-3xl border border-border bg-surface overflow-hidden shadow-xs">
         {loading ? (

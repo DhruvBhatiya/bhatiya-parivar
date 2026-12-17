@@ -16,6 +16,8 @@ import {
   Award,
 } from 'lucide-react';
 import { MemberProfile } from '@/types/yuva';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { ShimmerButton } from '@/components/magicui/shimmer-button';
 
 export default function MemberProfilePage() {
   const [member, setMember] = useState<MemberProfile | null>(null);
@@ -96,12 +98,14 @@ export default function MemberProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
-        <h1 className="text-xl font-black text-text-primary">Member Profile & Settings</h1>
-        <p className="text-xs text-text-secondary">
-          Update your public profile, contact details, and biography. Sensitive committee fields (designation, approval status) can only be updated by authorized administrators.
-        </p>
-      </div>
+      <BlurFade inView>
+        <div className="p-6 rounded-3xl border border-border bg-surface shadow-xs space-y-2">
+          <h1 className="text-xl font-black text-text-primary">Member Profile & Settings</h1>
+          <p className="text-xs text-text-secondary">
+            Update your public profile, contact details, and biography. Sensitive committee fields (designation, approval status) can only be updated by authorized administrators.
+          </p>
+        </div>
+      </BlurFade>
 
       {message && (
         <div
@@ -268,10 +272,10 @@ export default function MemberProfilePage() {
           </div>
         </div>
 
-        <button
+        <ShimmerButton
           type="submit"
           disabled={saving}
-          className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-sm flex items-center gap-2 transition-all disabled:opacity-50"
+          className="px-6 py-2.5 text-xs font-bold gap-2 disabled:opacity-50"
         >
           {saving ? (
             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -281,7 +285,7 @@ export default function MemberProfilePage() {
               <span>Save Changes</span>
             </>
           )}
-        </button>
+        </ShimmerButton>
       </form>
     </div>
   );

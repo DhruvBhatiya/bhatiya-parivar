@@ -14,6 +14,10 @@ import {
   Lock,
 } from 'lucide-react';
 import { getContributionSettings, getFinancialSummary } from '@/lib/yuva-db';
+import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
+import { BorderBeam } from '@/components/magicui/border-beam';
+import { ShimmerLink } from '@/components/magicui/shimmer-button';
+import { BlurFade } from '@/components/magicui/blur-fade';
 
 export const metadata: Metadata = {
   title: 'Monthly Contributions & Financial Transparency | Bhatiya Parivar Yuva Committee',
@@ -29,9 +33,16 @@ export default async function ContributionsPublicPage() {
 
   return (
     <div className="min-h-screen py-10 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
         {/* Hero Section */}
+        <BlurFade inView>
         <div className="relative rounded-3xl overflow-hidden border border-border bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-surface p-8 sm:p-14 text-center space-y-6 shadow-sm">
+          <AnimatedGridPattern
+            numSquares={24}
+            maxOpacity={0.12}
+            className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)] -z-10"
+          />
+          <BorderBeam size={140} duration={11} colorFrom="#ea580c" colorTo="#d97706" />
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-primary/10 text-primary border border-primary/20">
             <Wallet className="w-3.5 h-3.5" />
             <span>Collective Youth Power & Accountability</span>
@@ -46,13 +57,13 @@ export default async function ContributionsPublicPage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link
+            <ShimmerLink
               href="/member/dashboard"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-md shadow-orange-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="gap-2 text-sm font-bold"
             >
               <Wallet className="w-4 h-4" />
               <span>Sign In to Pay / Download Receipts</span>
-            </Link>
+            </ShimmerLink>
 
             <Link
               href="/yuva-committee"
@@ -63,6 +74,7 @@ export default async function ContributionsPublicPage() {
             </Link>
           </div>
         </div>
+        </BlurFade>
 
         {/* Live Financial Transparency Dashboard */}
         <div className="space-y-6">

@@ -3,6 +3,9 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { Users, Search, MapPin, Lock, Crown } from 'lucide-react';
 import { PublicFamilySummary } from '@/types/family';
+import { BlurFade } from '@/components/magicui/blur-fade';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { DotPattern } from '@/components/magicui/dot-pattern';
 
 export default function PublicFamiliesDirectoryPage() {
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -48,8 +51,10 @@ export default function PublicFamiliesDirectoryPage() {
   }, [families, search, city]);
 
   return (
-    <div className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div className="text-center max-w-2xl mx-auto space-y-2">
+    <div className="relative py-12 sm:py-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 overflow-hidden">
+      <DotPattern className="opacity-20 [mask-image:radial-gradient(600px_circle_at_top,white,transparent)]" />
+      <BlurFade inView>
+      <div className="text-center max-w-2xl mx-auto space-y-2 relative z-10">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
           <Users className="w-3.5 h-3.5" />
           Bhatiya Parivar Directory
@@ -61,6 +66,7 @@ export default function PublicFamiliesDirectoryPage() {
           Connecting Bhatiya Parivar households across cities while respecting family privacy.
         </p>
       </div>
+      </BlurFade>
 
       {enabled === null ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -116,10 +122,10 @@ export default function PublicFamiliesDirectoryPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map((fam) => (
-                <div
-                  key={fam.id}
-                  className="p-6 rounded-3xl border border-border bg-surface shadow-xs hover:shadow-md transition-shadow space-y-4"
+              {filtered.map((fam, idx) => (
+                <BlurFade key={fam.id} delay={0.03 * (idx % 9)} inView>
+                <MagicCard
+                  className="p-6 space-y-4 h-full"
                 >
                   <div className="flex items-start gap-3.5">
                     <div className="w-14 h-14 rounded-2xl border border-border bg-surface-subtle flex items-center justify-center shrink-0">
@@ -150,7 +156,8 @@ export default function PublicFamiliesDirectoryPage() {
                       </span>
                     )}
                   </div>
-                </div>
+                </MagicCard>
+                </BlurFade>
               ))}
             </div>
           )}

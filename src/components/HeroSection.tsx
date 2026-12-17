@@ -10,7 +10,15 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  UserPlus,
+  ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react';
+import { AnimatedGridPattern } from './magicui/animated-grid-pattern';
+import { Particles } from './magicui/particles';
+import { BlurFade } from './magicui/blur-fade';
+import { ShimmerLink } from './magicui/shimmer-button';
+import { BorderBeam } from './magicui/border-beam';
 
 interface HeroSectionProps {
   onWatchLatest?: () => void;
@@ -78,80 +86,113 @@ export default function HeroSection({ onWatchLatest: _onWatchLatest }: HeroSecti
   const currentSlide = HERO_SLIDES[activeIndex];
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
-      {/* Decorative ambient aurora gradient blooms */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-gradient-to-tr from-amber-500/20 via-orange-500/15 to-rose-500/20 blur-3xl pointer-events-none -z-10 rounded-full" />
-      <div className="absolute top-10 right-10 w-72 h-72 bg-orange-500/10 rounded-full blur-2xl pointer-events-none -z-10" />
+    <section className="relative overflow-hidden min-h-[calc(100vh-4.5rem)] flex items-center py-12 md:py-16 lg:py-20">
+      {/* Magic UI Animated Grid & Subtle Particles */}
+      <AnimatedGridPattern
+        numSquares={28}
+        maxOpacity={0.14}
+        duration={3.5}
+        className="[mask-image:radial-gradient(700px_circle_at_center,white,transparent)] inset-x-0 inset-y-[-20%] h-[140%] skew-y-6 -z-20"
+      />
+      <Particles
+        className="absolute inset-0 -z-10"
+        quantity={32}
+        ease={80}
+        color="#D4A84F"
+        size={0.7}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      {/* Decorative ambient aurora gradient blooms */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-gradient-to-tr from-[#D4A84F]/15 via-[#142B4A]/10 to-[#E8EDF3]/30 blur-3xl pointer-events-none -z-10 rounded-full" />
+      <div className="absolute top-10 right-10 w-72 h-72 bg-[#D4A84F]/12 rounded-full blur-2xl pointer-events-none -z-10" />
+
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           {/* Left Column: Headline, Bio & CTAs */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-orange-500/25 bg-surface/80 shadow-xs backdrop-blur-md hover:border-orange-500/40 transition-colors">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-              </span>
-              <span className="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-orange-600 fill-orange-600" />
-                <span>Ekta • Sanskruti • Gaurav • પરિવાર</span>
-              </span>
-            </div>
+            <BlurFade delay={0.05} inView>
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#D4A84F]/40 bg-[#FAF8F2] dark:bg-surface/85 shadow-xs backdrop-blur-md hover:border-[#D4A84F] transition-colors">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4A84F] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4A84F]"></span>
+                </span>
+                <span className="text-xs font-semibold text-[#142B4A] dark:text-text-secondary flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D4A84F] fill-[#D4A84F]" />
+                  <span>Ekta • Sanskruti • Gaurav • પરિવાર</span>
+                </span>
+              </div>
+            </BlurFade>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-text-primary leading-[1.12]">
-              Uniting Generations of{' '}
-              <span className="bg-gradient-to-r from-orange-600 via-rose-600 to-amber-600 bg-clip-text text-transparent">
-                Bhatiya Parivar
-              </span>{' '}
-              in Culture & Love.
-            </h1>
+            <BlurFade delay={0.12} inView>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[3.75rem] font-black tracking-tight text-text-primary leading-[1.1]">
+                Bhatiya Parivar – A{' '}
+                <span className="bg-gradient-to-r from-[#142B4A] via-[#1D3B61] to-[#D4A84F] dark:from-[#F8FAFC] dark:to-[#D4A84F] bg-clip-text text-transparent">
+                  Connected Community
+                </span>
+                , Built Around Your Family.
+              </h1>
+            </BlurFade>
 
             {/* Description / Introduction */}
-            <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Welcome to the official digital portal of Bhatiya Parivar. Join our annual sammelans, cherish community photo galleries, watch cultural video highlights, and celebrate the bonds that bring our families together.
-            </p>
+            <BlurFade delay={0.18} inView>
+              <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Bringing families together, celebrating our traditions, connecting generations, and building a stronger community.
+              </p>
+            </BlurFade>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <Link
-                href="/events"
-                className="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 hover:from-orange-700 hover:via-amber-700 hover:to-rose-700 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <Calendar className="w-4 h-4 text-white" />
-                <span>Explore Events & Sammelan</span>
-                <ArrowRight className="w-4 h-4 text-white/80" />
-              </Link>
+            <BlurFade delay={0.24} inView>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <ShimmerLink
+                  href="/signup"
+                  className="gap-2 font-bold text-sm"
+                >
+                  <UserPlus className="w-4 h-4 text-[#D4A84F]" />
+                  <span>Register Your Family</span>
+                  <ArrowRight className="w-4 h-4 text-[#D4A84F] transition-transform group-hover:translate-x-0.5" />
+                </ShimmerLink>
 
-              <Link
-                href="/yuva-committee"
-                className="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-semibold bg-surface/90 border border-border text-text-primary hover:bg-surface-hover hover:border-primary/40 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-xs backdrop-blur-md"
-              >
-                <Users className="w-4 h-4 text-primary" />
-                <span>Yuva Committee</span>
-              </Link>
-            </div>
+                <Link
+                  href="/members"
+                  className="flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold bg-[#D4A84F] hover:bg-[#C2963D] text-[#142B4A] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-xs cursor-pointer"
+                >
+                  <Users className="w-4 h-4 text-[#142B4A]" />
+                  <span>Explore Members</span>
+                </Link>
 
-            {/* Community Metrics / Stats */}
-            <div className="grid grid-cols-3 gap-3 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-border">
-              <div className="p-3.5 rounded-2xl bg-surface/60 border border-border/80 shadow-2xs backdrop-blur-xs">
-                <div className="text-2xl font-black text-text-primary">5,000+</div>
-                <div className="text-xs font-medium text-text-muted mt-0.5">Parivar Members</div>
+                <Link
+                  href="/events"
+                  className="flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold bg-surface border border-[#142B4A]/25 dark:border-border text-[#142B4A] dark:text-text-primary hover:bg-[#FAF8F2] dark:hover:bg-surface-hover transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4 text-[#D4A84F]" />
+                  <span>Upcoming Events</span>
+                </Link>
               </div>
-              <div className="p-3.5 rounded-2xl bg-surface/60 border border-border/80 shadow-2xs backdrop-blur-xs">
-                <div className="text-2xl font-black text-text-primary">25+</div>
-                <div className="text-xs font-medium text-text-muted mt-0.5">Annual Sammelans</div>
+            </BlurFade>
+
+            {/* Trust Indicators */}
+            <BlurFade delay={0.3} inView>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 max-w-2xl mx-auto lg:mx-0 border-t border-border">
+                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-surface/75 border border-border/80 shadow-2xs backdrop-blur-xs">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span className="text-xs font-semibold text-text-secondary">Verified Family Directory</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-surface/75 border border-border/80 shadow-2xs backdrop-blur-xs">
+                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                  <span className="text-xs font-semibold text-text-secondary">Cultural Sammelans & Events</span>
+                </div>
+                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-surface/75 border border-border/80 shadow-2xs backdrop-blur-xs">
+                  <Heart className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span className="text-xs font-semibold text-text-secondary">Privacy-First Community</span>
+                </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-surface/60 border border-border/80 shadow-2xs backdrop-blur-xs">
-                <div className="text-2xl font-black bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">Drive Cloud</div>
-                <div className="text-xs font-medium text-text-muted mt-0.5">Automatic Sync</div>
-              </div>
-            </div>
+            </BlurFade>
           </div>
 
           {/* Right Column: Animated Image Slider */}
-          <div className="lg:col-span-5 flex justify-center">
+          <BlurFade delay={0.2} direction="left" inView className="lg:col-span-5 flex justify-center">
             <div
               className="relative w-full max-w-sm sm:max-w-md"
               onMouseEnter={() => setPaused(true)}
@@ -160,9 +201,10 @@ export default function HeroSection({ onWatchLatest: _onWatchLatest }: HeroSecti
               onBlur={() => setPaused(false)}
             >
               {/* Outer decorative glowing gradient border */}
-              <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 opacity-30 blur-xl transition duration-1000 -z-10" />
+              <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-[#142B4A] via-[#D4A84F] to-[#1D3B61] opacity-25 blur-xl transition duration-1000 -z-10" />
 
-              <div className="relative rounded-3xl border border-white/20 dark:border-white/10 bg-surface/95 backdrop-blur-md p-3.5 shadow-2xl">
+              <div className="relative rounded-3xl border border-[#D4A84F]/30 dark:border-white/10 bg-surface/95 backdrop-blur-md p-3.5 shadow-2xl overflow-hidden">
+                <BorderBeam size={140} duration={10} colorFrom="#142B4A" colorTo="#D4A84F" />
                 {/* Animated Slider Viewport */}
                 <div
                   className="relative aspect-4/5 rounded-2xl overflow-hidden bg-surface-subtle group"
@@ -273,7 +315,7 @@ export default function HeroSection({ onWatchLatest: _onWatchLatest }: HeroSecti
                 </Link>
               </div>
             </div>
-          </div>
+          </BlurFade>
         </div>
       </div>
     </section>
