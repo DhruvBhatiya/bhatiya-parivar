@@ -3,10 +3,11 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, LogIn, UserPlus, ShieldCheck, Users } from 'lucide-react';
+import { X, LogIn, UserPlus, ShieldCheck, Users, Lock } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { COMMUNITY_SIDEBAR_ITEMS } from './sidebar-config';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface MobileNavigationProps {
   open: boolean;
@@ -15,6 +16,7 @@ interface MobileNavigationProps {
 
 export default function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const pathname = usePathname();
+  const { messages } = useLanguage();
 
   useEffect(() => {
     onClose();
@@ -111,7 +113,7 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
 
               <div className="pt-4 border-t border-[#EAEAEA] space-y-2">
                 <div className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Member &amp; Family Portals
+                  {messages.nav.memberPortals}
                 </div>
                 <Link
                   href="/family/login"
@@ -119,7 +121,7 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#142B4A] bg-[#FFFFFF] border border-[#EAEAEA] hover:bg-[#F7F7F7]"
                 >
                   <LogIn className="w-4 h-4 text-[#D4A84F]" />
-                  <span>Family Member Login</span>
+                  <span>{messages.nav.familyLogin}</span>
                 </Link>
                 <Link
                   href="/family/register"
@@ -127,7 +129,7 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#142B4A] bg-[#FFFFFF] border border-[#D4A84F] hover:bg-[#FAF8F2]"
                 >
                   <UserPlus className="w-4 h-4 text-[#D4A84F]" />
-                  <span>Family Registration</span>
+                  <span>{messages.nav.familyRegister}</span>
                 </Link>
                 <Link
                   href="/yuva-committee/login"
@@ -135,7 +137,7 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#142B4A] bg-[#FFFFFF] border border-[#EAEAEA] hover:bg-[#F7F7F7]"
                 >
                   <ShieldCheck className="w-4 h-4 text-[#D4A84F]" />
-                  <span>Yuva Committee Login</span>
+                  <span>{messages.nav.yuvaLogin}</span>
                 </Link>
                 <Link
                   href="/yuva-committee/register"
@@ -143,7 +145,15 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
                   className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#142B4A] bg-[#FFFFFF] border border-[#EAEAEA] hover:bg-[#F7F7F7]"
                 >
                   <Users className="w-4 h-4 text-[#D4A84F]" />
-                  <span>Committee Registration</span>
+                  <span>{messages.nav.yuvaRegister}</span>
+                </Link>
+                <Link
+                  href="/admin/login"
+                  onClick={onClose}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#142B4A] bg-[#FFFFFF] border border-[#EAEAEA] hover:bg-[#F7F7F7]"
+                >
+                  <Lock className="w-4 h-4 text-[#D4A84F]" />
+                  <span>{messages.nav.adminLogin}</span>
                 </Link>
               </div>
             </div>

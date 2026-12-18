@@ -27,6 +27,7 @@ import {
   ExternalLink,
   Trash2,
   Briefcase,
+  Megaphone,
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { useToast } from '@/components/Toast';
@@ -45,6 +46,7 @@ import ExpensesManagementTab from '@/components/admin/yuva/ExpensesManagementTab
 import DesignationManagementTab from '@/components/admin/yuva/DesignationManagementTab';
 import FinancialLedgerAuditTab from '@/components/admin/yuva/FinancialLedgerAuditTab';
 import JobsManagementClient from '@/components/admin/jobs/JobsManagementClient';
+import AnnouncementsAdminTab from '@/components/admin/announcements/AnnouncementsAdminTab';
 import RegistrationsApprovalTab from '@/components/admin/RegistrationsApprovalTab';
 import { EventItem, Photo, YouTubeVideo } from '@/types';
 
@@ -56,6 +58,7 @@ type AdminSection =
   | 'yuva-committee'
   | 'events'
   | 'create-event'
+  | 'announcements'
   | 'jobs'
   | 'gallery'
   | 'contributions'
@@ -122,6 +125,7 @@ const SIDEBAR_ITEMS: Array<{
   { id: 'families', label: 'Family Management', icon: Home },
   { id: 'yuva-committee', label: 'Yuva Committee', icon: Award },
   { id: 'events', label: 'Events', icon: Calendar },
+  { id: 'announcements', label: 'Announcements', icon: Megaphone },
   { id: 'jobs', label: 'Jobs Management', icon: Briefcase },
   { id: 'gallery', label: 'Gallery', icon: ImageIcon },
   { id: 'contributions', label: 'Contributions', icon: Wallet },
@@ -714,6 +718,7 @@ export default function AdminDashboardClient({ adminIdentifier }: { adminIdentif
               }}
             />
           )}
+          {activeSection === 'announcements' && <AnnouncementsAdminTab />}
           {activeSection === 'jobs' && <JobsManagementClient />}
           {activeSection === 'registrations' && <RegistrationsApprovalTab />}
           {activeSection === 'gallery' && (

@@ -2,14 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
+import NoticeBoardSection from '@/components/home/NoticeBoardSection';
 import CommunityStatsSection from '@/components/home/CommunityStatsSection';
 import LatestUpdatesSection from '@/components/home/LatestUpdatesSection';
 import UpcomingEventsSection from '@/components/home/UpcomingEventsSection';
 import LeadershipSection from '@/components/home/LeadershipSection';
 import CommunityHighlightsSection from '@/components/home/CommunityHighlightsSection';
 import LatestJobsSection from '@/components/home/LatestJobsSection';
-import BirthdayWishesSection from '@/components/BirthdayWishesSection';
 import RegistrationCtaSection from '@/components/home/RegistrationCtaSection';
 import ContactSection from '@/components/ContactSection';
 import { EventItem } from '@/types';
@@ -66,6 +65,9 @@ export default function HomePageClient({ committeeMembers }: HomePageClientProps
       {/* 1–4. Breadcrumb, Welcome Heading, Intro & Hero Banner */}
       <HeroSection />
 
+      {/* Community Announcement & Notice Board (immediately below slider) */}
+      <NoticeBoardSection />
+
       {/* 5. Community Statistics (Live Data Only) */}
       <CommunityStatsSection
         totalMembers={totalMembersCount}
@@ -94,14 +96,6 @@ export default function HomePageClient({ committeeMembers }: HomePageClientProps
 
       {/* 10. Latest Job Opportunities */}
       <LatestJobsSection jobs={jobs} loading={loading} />
-
-      {/* 11. Announcements & Birthday Wishes */}
-      <div id="announcements" className="scroll-mt-20">
-        <BirthdayWishesSection />
-      </div>
-
-      {/* About Bhatiya Parivar */}
-      <AboutSection />
 
       {/* 12. Community Call-to-Action & Contact */}
       <RegistrationCtaSection />

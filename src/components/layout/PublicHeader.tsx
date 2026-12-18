@@ -13,33 +13,12 @@ import {
   UserPlus,
   Users,
   ShieldCheck,
+  Lock,
   ArrowRight,
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
-
-const TOP_NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/#about' },
-  { label: 'Members', href: '/members' },
-  { label: 'Events', href: '/events' },
-  { label: 'Jobs', href: '/jobs' },
-  { label: 'Gallery', href: '/gallery' },
-];
-
-const SEARCH_QUICK_LINKS = [
-  { label: 'Community Overview', href: '/', category: 'Page' },
-  { label: 'Family Directory', href: '/families', category: 'Directory' },
-  { label: 'Family Registration', href: '/family/register', category: 'Portal' },
-  { label: 'Family Member Login', href: '/family/login', category: 'Portal' },
-  { label: 'Yuva Committee', href: '/yuva-committee', category: 'Committee' },
-  { label: 'Yuva Committee Members', href: '/members', category: 'Directory' },
-  { label: 'Events & Celebrations', href: '/events', category: 'Events' },
-  { label: 'Jobs & Careers', href: '/jobs', category: 'Careers' },
-  { label: 'Photo Gallery', href: '/gallery', category: 'Media' },
-  { label: 'Video Archive', href: '/videos', category: 'Media' },
-  { label: 'Monthly Contributions', href: '/contributions', category: 'Finance' },
-  { label: 'Contact Committee', href: '/#contact', category: 'Support' },
-];
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface PublicHeaderProps {
   mobileMenuOpen: boolean;
@@ -52,11 +31,37 @@ export default function PublicHeader({
 }: PublicHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { messages } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [loginMenuOpen, setLoginMenuOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const loginRef = useRef<HTMLDivElement>(null);
+
+  const TOP_NAV_ITEMS = [
+    { label: messages.nav.home, href: '/' },
+    { label: messages.nav.about, href: '/about' },
+    { label: messages.nav.members, href: '/members' },
+    { label: messages.nav.events, href: '/events' },
+    { label: messages.nav.jobs, href: '/jobs' },
+    { label: messages.nav.gallery, href: '/gallery' },
+  ];
+
+  const SEARCH_QUICK_LINKS = [
+    { label: messages.sidebar.overview, href: '/', category: 'Page' },
+    { label: messages.sidebar.about, href: '/about', category: 'Page' },
+    { label: messages.sidebar.familyDirectory, href: '/families', category: 'Directory' },
+    { label: messages.sidebar.familyRegistration, href: '/family/register', category: 'Portal' },
+    { label: messages.nav.familyLogin, href: '/family/login', category: 'Portal' },
+    { label: messages.sidebar.yuvaCommittee, href: '/yuva-committee', category: 'Committee' },
+    { label: messages.sidebar.membersDirectory, href: '/members', category: 'Directory' },
+    { label: messages.sidebar.eventsCelebrations, href: '/events', category: 'Events' },
+    { label: messages.sidebar.jobsCareers, href: '/jobs', category: 'Careers' },
+    { label: messages.sidebar.photoGallery, href: '/gallery', category: 'Media' },
+    { label: messages.sidebar.announcements, href: '/announcements', category: 'News' },
+    { label: messages.sidebar.monthlyContributions, href: '/contributions', category: 'Finance' },
+    { label: messages.sidebar.contact, href: '/#contact', category: 'Support' },
+  ];
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -163,8 +168,8 @@ export default function PublicHeader({
                     setSearchFocused(true);
                   }}
                   onFocus={() => setSearchFocused(true)}
-                  placeholder="Search community..."
-                  aria-label="Search community"
+                  placeholder={messages.nav.searchPlaceholder}
+                  aria-label={messages.nav.searchPlaceholder}
                   className="w-44 lg:w-56 xl:w-64 pl-8.5 pr-3 py-1.5 rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] text-xs text-[#263238] placeholder:text-[#64748B] focus:outline-none focus:ring-1 focus:ring-[#D4A84F] focus:border-[#D4A84F] transition-colors"
                 />
               </div>
@@ -173,11 +178,11 @@ export default function PublicHeader({
             {searchFocused && searchQuery.trim().length > 0 && (
               <div className="absolute right-0 mt-2 w-72 rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] shadow-lg p-1.5 z-50">
                 <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Quick Community Jump
+                  {messages.nav.quickJump}
                 </div>
                 {filteredLinks.length === 0 ? (
                   <div className="px-3 py-2.5 text-xs text-[#64748B]">
-                    No matching sections found.
+                    {messages.nav.noMatches}
                   </div>
                 ) : (
                   <div className="space-y-0.5 max-h-64 overflow-y-auto">
@@ -203,6 +208,9 @@ export default function PublicHeader({
             )}
           </div>
 
+          {/* Language Selector */}
+          <LanguageSwitcher />
+
           {/* Login Button: White background, Navy text, subtle Gold border */}
           <div ref={loginRef} className="relative">
             <button
@@ -213,7 +221,7 @@ export default function PublicHeader({
               aria-haspopup="menu"
             >
               <User className="w-3.5 h-3.5 text-[#142B4A]" />
-              <span>Login</span>
+              <span>{messages.nav.login}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#64748B] transition-transform duration-150 ${
                   loginMenuOpen ? 'rotate-180' : ''
@@ -227,7 +235,7 @@ export default function PublicHeader({
                 className="absolute right-0 mt-2 w-64 rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] shadow-lg p-1.5 z-50 space-y-0.5"
               >
                 <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Family Portal
+                  {messages.nav.familyPortal}
                 </div>
                 <Link
                   href="/family/login"
@@ -237,7 +245,7 @@ export default function PublicHeader({
                 >
                   <span className="flex items-center gap-2">
                     <LogIn className="w-3.5 h-3.5 text-[#D4A84F]" />
-                    Family Member Login
+                    {messages.nav.familyLogin}
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#64748B]" />
                 </Link>
@@ -249,7 +257,7 @@ export default function PublicHeader({
                 >
                   <span className="flex items-center gap-2">
                     <UserPlus className="w-3.5 h-3.5 text-[#D4A84F]" />
-                    Family Registration
+                    {messages.nav.familyRegister}
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#64748B]" />
                 </Link>
@@ -257,7 +265,7 @@ export default function PublicHeader({
                 <div className="my-1 border-t border-[#EAEAEA]" />
 
                 <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Yuva Committee Portal
+                  {messages.nav.yuvaPortal}
                 </div>
                 <Link
                   href="/yuva-committee/login"
@@ -267,7 +275,7 @@ export default function PublicHeader({
                 >
                   <span className="flex items-center gap-2">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#D4A84F]" />
-                    Yuva Committee Login
+                    {messages.nav.yuvaLogin}
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#64748B]" />
                 </Link>
@@ -279,7 +287,25 @@ export default function PublicHeader({
                 >
                   <span className="flex items-center gap-2">
                     <Users className="w-3.5 h-3.5 text-[#D4A84F]" />
-                    Committee Registration
+                    {messages.nav.yuvaRegister}
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-[#64748B]" />
+                </Link>
+
+                <div className="my-1 border-t border-[#EAEAEA]" />
+
+                <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                  {messages.nav.adminPortal}
+                </div>
+                <Link
+                  href="/admin/login"
+                  role="menuitem"
+                  onClick={() => setLoginMenuOpen(false)}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#263238] hover:bg-[#F7F7F7] hover:text-[#142B4A] transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <Lock className="w-3.5 h-3.5 text-[#D4A84F]" />
+                    {messages.nav.adminLogin}
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#64748B]" />
                 </Link>

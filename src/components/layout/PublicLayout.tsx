@@ -65,9 +65,9 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       />
 
       <div className="flex-1 w-full max-w-[1440px] mx-auto flex items-start">
-        <LeftCommunitySidebar />
-        <MainContent>{children}</MainContent>
         <RightContextSidebar />
+        <MainContent>{children}</MainContent>
+        <LeftCommunitySidebar />
       </div>
 
       <Footer />

@@ -144,6 +144,71 @@ export function matchBirthdayWindow(
   return null;
 }
 
+export function getCalendarWeekBounds(
+  referenceDate: Date = new Date(),
+  timeZone = 'Asia/Kolkata'
+): {
+  todayUtc: number;
+  weekStartUtc: number;
+  weekEndUtc: number;
+  weekRangeLabel: string;
+} {
+  const today = getZonedDateParts(referenceDate, timeZone);
+  const todayUtc = Date.UTC(today.year, today.month - 1, today.day);
+  const dayOfWeek = new Date(todayUtc).getUTCDay(); // 0=Sun, 1=Mon..6=Sat
+  const diffFromMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+  const weekStartUtc = todayUtc - diffFromMonday * 86400000;
+  const weekEndUtc = weekStartUtc + 6 * 86400000;
+
+  const startDate = new Date(weekStartUtc);
+  const endDate = new Date(weekEndUtc);
+  const startLabel = `${MONTH_SHORT[startDate.getUTCMonth()]} ${startDate.getUTCDate()}`;
+  const endLabel = `${MONTH_SHORT[endDate.getUTCMonth()]} ${endDate.getUTCDate()}`;
+
+  return {
+    todayUtc,
+    weekStartUtc,
+    weekEndUtc,
+    weekRangeLabel: `${startLabel} – ${endLabel}`,
+  };
+}
+
+export function matchCurrentCalendarWeek(
+  dobStr: string | null | undefined,
+  referenceDate: Date = new Date(),
+  timeZone = 'Asia/Kolkata'
+): {
+  daysUntil: number;
+  birthdayLabel: string;
+  celebratedFeb29OnFeb28: boolean;
+} | null {
+  if (!dobStr) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dobStr.trim());
+  if (!match) return null;
+
+  const dobMonth = parseInt(match[2], 10);
+  const dobDay = parseInt(match[3], 10);
+  if (dobMonth < 1 || dobMonth > 12 || dobDay < 1 || dobDay > 31) return null;
+
+  const today = getZonedDateParts(referenceDate, timeZone);
+  const { todayUtc, weekEndUtc } = getCalendarWeekBounds(referenceDate, timeZone);
+
+  for (const candidateYear of [today.year - 1, today.year, today.year + 1]) {
+    const eff = getEffectiveMonthDay(dobMonth, dobDay, candidateYear);
+    const candidateUtc = Date.UTC(candidateYear, eff.month - 1, eff.day);
+    if (candidateUtc >= todayUtc && candidateUtc <= weekEndUtc) {
+      const diffDays = Math.round((candidateUtc - todayUtc) / 86400000);
+      return {
+        daysUntil: diffDays,
+        birthdayLabel: `${MONTH_SHORT[eff.month - 1]} ${eff.day}`,
+        celebratedFeb29OnFeb28: eff.celebratedFeb29OnFeb28,
+      };
+    }
+  }
+
+  return null;
+}
+
 function sanitizePublicPhoto(photoUrl?: string | null): string | null {
   if (!photoUrl) return null;
   // Never expose private admin-gated storage proxy URLs on public pages
@@ -244,6 +309,72 @@ async function fetchActiveMembersWithDob(): Promise<FamilyMember[]> {
   return members;
 }
 
+interface PublicBirthdaySourceMember {
+  id: string;
+  full_name: string;
+  family_name: string;
+  date_of_birth: string | null;
+  profile_photo: string | null;
+}
+
+async function fetchPublicBirthdayMembers(): Promise<PublicBirthdaySourceMember[]> {
+  if (isSupabaseConfigured()) {
+    const supabase = createAdminClient();
+    const [familiesRes, membersRes] = await Promise.all([
+      supabase
+        .from('families')
+        .select('id, family_name')
+        .eq('status', 'ACTIVE')
+        .eq('is_public', true),
+      supabase
+        .from('family_members')
+        .select('id, family_id, full_name, date_of_birth, profile_photo')
+        .eq('status', 'ACTIVE')
+        .not('date_of_birth', 'is', null),
+    ]);
+
+    if (familiesRes.error) throw new Error(familiesRes.error.message);
+    if (membersRes.error) throw new Error(membersRes.error.message);
+
+    const familyMap = new Map<string, string>();
+    for (const f of familiesRes.data || []) {
+      familyMap.set(f.id as string, (f.family_name as string) || '');
+    }
+
+    const result: PublicBirthdaySourceMember[] = [];
+    for (const row of membersRes.data || []) {
+      const familyName = familyMap.get(row.family_id as string);
+      if (familyName === undefined) continue; // Skip inactive or non-public families
+      result.push({
+        id: row.id as string,
+        full_name: row.full_name as string,
+        family_name: familyName,
+        date_of_birth: row.date_of_birth as string | null,
+        profile_photo: row.profile_photo as string | null,
+      });
+    }
+    return result;
+  }
+
+  const families = await listFamilies({ includeMembers: true });
+  const members: PublicBirthdaySourceMember[] = [];
+  for (const f of families) {
+    if (f.status !== 'ACTIVE' || !f.is_public) continue;
+    for (const m of f.members || []) {
+      if (m.status === 'ACTIVE' && m.date_of_birth) {
+        members.push({
+          id: m.id,
+          full_name: m.full_name,
+          family_name: f.family_name,
+          date_of_birth: m.date_of_birth,
+          profile_photo: m.profile_photo || null,
+        });
+      }
+    }
+  }
+  return members;
+}
+
 export async function getBirthdayFeed(
   referenceDate: Date = new Date()
 ): Promise<BirthdayFeedResponse> {
@@ -251,45 +382,73 @@ export async function getBirthdayFeed(
   const tz = settings.timezone || 'Asia/Kolkata';
   const todayParts = getZonedDateParts(referenceDate, tz);
   const todayLabel = `${MONTH_SHORT[todayParts.month - 1]} ${todayParts.day}`;
+  const { weekRangeLabel } = getCalendarWeekBounds(referenceDate, tz);
 
   if (!settings.wishes_enabled) {
     return {
       wishes_enabled: false,
+      whatsapp_enabled: settings.whatsapp_enabled,
       custom_message: settings.custom_message,
       today_label: todayLabel,
+      week_range_label: weekRangeLabel,
       today: [],
       tomorrow: [],
       upcoming: [],
+      weekly_birthdays: [],
     };
   }
 
-  const members = await fetchActiveMembersWithDob();
+  const members = await fetchPublicBirthdayMembers();
   const matched: PublicBirthdayMember[] = [];
+  const weeklyMatched: PublicBirthdayMember[] = [];
 
   for (const m of members) {
     const win = matchBirthdayWindow(m.date_of_birth, referenceDate, tz, 7);
-    if (!win) continue;
-    matched.push({
-      id: m.id,
-      full_name: m.full_name,
-      profile_photo: sanitizePublicPhoto(m.profile_photo),
-      birthday_label: win.birthdayLabel,
-      days_until: win.daysUntil,
-      is_today: win.daysUntil === 0,
-      is_tomorrow: win.daysUntil === 1,
-      celebrated_feb29_on_feb28: win.celebratedFeb29OnFeb28,
-    });
+    if (win) {
+      matched.push({
+        id: m.id,
+        full_name: m.full_name,
+        family_name: m.family_name,
+        profile_photo: sanitizePublicPhoto(m.profile_photo),
+        birthday_label: win.birthdayLabel,
+        days_until: win.daysUntil,
+        is_today: win.daysUntil === 0,
+        is_tomorrow: win.daysUntil === 1,
+        celebrated_feb29_on_feb28: win.celebratedFeb29OnFeb28,
+      });
+    }
+
+    const weekWin = matchCurrentCalendarWeek(m.date_of_birth, referenceDate, tz);
+    if (weekWin) {
+      weeklyMatched.push({
+        id: m.id,
+        full_name: m.full_name,
+        family_name: m.family_name,
+        profile_photo: sanitizePublicPhoto(m.profile_photo),
+        birthday_label: weekWin.birthdayLabel,
+        days_until: weekWin.daysUntil,
+        is_today: weekWin.daysUntil === 0,
+        is_tomorrow: weekWin.daysUntil === 1,
+        celebrated_feb29_on_feb28: weekWin.celebratedFeb29OnFeb28,
+      });
+    }
   }
 
   matched.sort((a, b) => a.days_until - b.days_until || a.full_name.localeCompare(b.full_name));
+  weeklyMatched.sort(
+    (a, b) => a.days_until - b.days_until || a.full_name.localeCompare(b.full_name)
+  );
 
   return {
     wishes_enabled: true,
+    whatsapp_enabled: settings.whatsapp_enabled,
     custom_message: settings.custom_message || DEFAULT_BIRTHDAY_MESSAGE,
     today_label: todayLabel,
+    week_range_label: weekRangeLabel,
     today: matched.filter((m) => m.is_today),
     tomorrow: matched.filter((m) => m.is_tomorrow),
     upcoming: matched.filter((m) => !m.is_today),
+    weekly_birthdays: weeklyMatched,
   };
 }
 

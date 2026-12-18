@@ -6,6 +6,7 @@ import { BlurFade } from '@/components/magicui/blur-fade';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { NumberTicker } from '@/components/magicui/number-ticker';
 import { DotPattern } from '@/components/magicui/dot-pattern';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface CommunityStatsSectionProps {
   totalMembers: number;
@@ -22,9 +23,10 @@ export default function CommunityStatsSection({
   yuvaMembersCount,
   loading = false,
 }: CommunityStatsSectionProps) {
+  const { messages } = useLanguage();
   const stats = [
     {
-      label: 'Total Members',
+      label: messages.stats.totalMembers,
       value: totalMembers,
       emptyText: 'No public members yet',
       subText: 'Verified community profiles',
@@ -32,7 +34,7 @@ export default function CommunityStatsSection({
       color: 'text-[#142B4A] bg-[#E8EDF3] border-[#E2E8F0]',
     },
     {
-      label: 'Registered Families',
+      label: messages.stats.registeredFamilies,
       value: totalFamilies,
       emptyText: 'No public families yet',
       subText: 'Connected parivar households',
@@ -40,7 +42,7 @@ export default function CommunityStatsSection({
       color: 'text-[#142B4A] bg-[#FAF8F2] border-[#D4A84F]/40',
     },
     {
-      label: 'Community Events',
+      label: messages.stats.communityEvents,
       value: totalEvents,
       emptyText: 'No published events yet',
       subText: 'Sammelans & celebrations',
@@ -48,7 +50,7 @@ export default function CommunityStatsSection({
       color: 'text-[#142B4A] bg-[#E8EDF3] border-[#E2E8F0]',
     },
     {
-      label: 'Yuva Committee',
+      label: messages.stats.yuvaCommittee,
       value: yuvaMembersCount,
       emptyText: 'No active committee members',
       subText: 'Active youth leaders',
@@ -65,7 +67,7 @@ export default function CommunityStatsSection({
           id="community-highlights"
           className="scroll-mt-20 font-heading text-xl sm:text-2xl font-bold text-[#142B4A]"
         >
-          Community Highlights
+          {messages.stats.heading}
         </h2>
       </div>
 

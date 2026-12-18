@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { TocSectionItem } from './sidebar-config';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface TocHeading {
   id: string;
@@ -20,6 +21,8 @@ export default function OnThisPage({
   fallbackSections = [],
 }: OnThisPageProps) {
   const pathname = usePathname();
+  const { messages } = useLanguage();
+  const resolvedTitle = title === 'On This Page' ? messages.sidebar.onThisPage : title;
   const [headings, setHeadings] = useState<TocHeading[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -135,7 +138,7 @@ export default function OnThisPage({
   return (
     <div className="space-y-2.5">
       <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] px-1">
-        {title}
+        {resolvedTitle}
       </div>
       <nav
         aria-label="Table of Contents"

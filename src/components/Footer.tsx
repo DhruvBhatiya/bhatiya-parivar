@@ -8,9 +8,11 @@ import { Youtube, Github, Instagram } from './BrandIcons';
 import BhatiyaLogo from './BhatiyaLogo';
 import { DotPattern } from './magicui/dot-pattern';
 import { BorderBeam } from './magicui/border-beam';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function Footer() {
   const pathname = usePathname();
+  const { messages } = useLanguage();
   if (pathname.startsWith('/admin')) {
     return null;
   }
@@ -29,7 +31,7 @@ export default function Footer() {
               <BhatiyaLogo size="lg" variant="full" />
             </div>
             <p className="text-sm text-slate-200 max-w-md leading-relaxed pt-1">
-              Official community platform of <strong className="text-[#D4A84F]">Bhatiya Parivar</strong>. Preserving our rich Gujarati traditions, celebrating our annual sammelan, honoring achievements, and uniting families across the globe.
+              {messages.footer.description}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -63,31 +65,31 @@ export default function Footer() {
           {/* Quick Navigation */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4A84F] mb-4 flex items-center gap-1.5">
-              <span>Explore Community</span>
+              <span>{messages.footer.explore}</span>
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/" className="text-slate-200 hover:text-[#D4A84F] transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-[#D4A84F] transition-colors" />
-                  <span>Home</span>
+                  <span>{messages.nav.home}</span>
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="text-slate-200 hover:text-[#D4A84F] transition-colors flex items-center gap-2 group">
+                <Link href="/about" className="text-slate-200 hover:text-[#D4A84F] transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-[#D4A84F] transition-colors" />
-                  <span>About Bhatiya Parivar</span>
+                  <span>{messages.sidebar.about}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/families" className="text-slate-200 hover:text-[#D4A84F] transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-white/30 group-hover:bg-[#D4A84F] transition-colors" />
-                  <span>Family Directory</span>
+                  <span>{messages.sidebar.familyDirectory}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/yuva-committee" className="text-slate-200 hover:text-[#D4A84F] transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4A84F]" />
-                  <span className="font-semibold text-white group-hover:text-[#D4A84F]">Yuva Committee</span>
+                  <span className="font-semibold text-white group-hover:text-[#D4A84F]">{messages.sidebar.yuvaCommittee}</span>
                 </Link>
               </li>
               <li>

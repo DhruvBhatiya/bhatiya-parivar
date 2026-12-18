@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Home, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { BorderBeam } from './magicui/border-beam';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 interface HeroSlide {
   src: string;
@@ -13,40 +14,41 @@ interface HeroSlide {
   subtitle: string;
 }
 
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Bhatiya Parivar Annual Sneh Milan & Sammelan',
-    badge: 'Shree Bhatiya Parivar',
-    title: 'Annual Sneh Milan & Sammelan',
-    subtitle: 'Traditions • Achievers Felicitation • Devotional Ras',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Navratri Garba & Cultural Mahotsav Celebrations',
-    badge: 'Cultural Mahotsav',
-    title: 'Navratri Garba & Festive Nights',
-    subtitle: 'Folk Dance • Traditional Attire • Family Togetherness',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Yuva Committee & Community Unity',
-    badge: 'Yuva & Family Unity',
-    title: 'Empowering Next Generations',
-    subtitle: 'Youth Leadership • Education Support • Community Seva',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Parivar Diwali & Cultural Gatherings',
-    badge: 'Heritage & Joy',
-    title: 'Celebrating Milestones Together',
-    subtitle: 'Diwali Milan • Birthdays • Cherished Parivar Memories',
-  },
-];
-
 export default function HeroSection() {
+  const { messages } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  const HERO_SLIDES: HeroSlide[] = [
+    {
+      src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85',
+      alt: 'Bhatiya Parivar Annual Sneh Milan & Sammelan',
+      badge: messages.home.slides.s2Badge,
+      title: messages.home.slides.s2Title,
+      subtitle: messages.home.slides.s2Sub,
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1400&q=85',
+      alt: 'Navratri Garba & Cultural Mahotsav Celebrations',
+      badge: messages.home.slides.s1Badge,
+      title: messages.home.slides.s1Title,
+      subtitle: messages.home.slides.s1Sub,
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85',
+      alt: 'Yuva Committee & Community Unity',
+      badge: messages.home.slides.s4Badge,
+      title: messages.home.slides.s4Title,
+      subtitle: messages.home.slides.s4Sub,
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=85',
+      alt: 'Parivar Diwali & Cultural Gatherings',
+      badge: messages.home.slides.s3Badge,
+      title: messages.home.slides.s3Title,
+      subtitle: messages.home.slides.s3Sub,
+    },
+  ];
 
   useEffect(() => {
     if (paused) return;
@@ -75,11 +77,11 @@ export default function HeroSection() {
           className="inline-flex items-center gap-1.5 hover:text-[#142B4A] dark:hover:text-white transition-colors"
         >
           <Home className="w-3.5 h-3.5 text-[#64748B]" />
-          <span>Home</span>
+          <span>{messages.home.breadcrumbHome}</span>
         </Link>
         <span aria-hidden="true">/</span>
         <span className="font-medium text-[#142B4A] dark:text-text-primary">
-          Community Overview
+          {messages.home.breadcrumbOverview}
         </span>
       </nav>
 
@@ -87,13 +89,13 @@ export default function HeroSection() {
       <div className="space-y-2">
         <h1
           id="welcome"
-          data-toc="Welcome"
+          data-toc={messages.toc.welcome}
           className="scroll-mt-20 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#142B4A]"
         >
-          Welcome to Bhatiya Parivar
+          {messages.home.welcomeTitle}
         </h1>
         <p className="text-sm sm:text-base text-[#263238] max-w-2xl leading-relaxed">
-          Connecting families, celebrating traditions and building a stronger community.
+          {messages.home.welcomeSubtitle}
         </p>
       </div>
 
