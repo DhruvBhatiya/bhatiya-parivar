@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Poppins, Playfair_Display } from 'next/font/google';
+import { Poppins, Playfair_Display, Noto_Sans_Gujarati } from 'next/font/google';
 import './globals.css';
 import PublicLayout from '@/components/layout/PublicLayout';
+import LanguageProviderServer from '@/i18n/LanguageProviderServer';
 import { ToastProvider } from '@/components/Toast';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -16,6 +17,12 @@ const playfair = Playfair_Display({
   variable: '--font-playfair',
   subsets: ['latin'],
   weight: ['600', '700', '800'],
+});
+
+const notoGujarati = Noto_Sans_Gujarati({
+  variable: '--font-noto-gujarati',
+  subsets: ['gujarati', 'latin'],
+  weight: ['400', '500', '600', '700'],
 });
 
 export const viewport: Viewport = {
@@ -42,6 +49,12 @@ export const metadata: Metadata = {
     'Tradition & Culture'
   ],
   authors: [{ name: 'Bhatiya Parivar' }],
+  alternates: {
+    languages: {
+      en: '/en',
+      gu: '/gu',
+    },
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -72,11 +85,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable} antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${playfair.variable} ${notoGujarati.variable} antialiased`}>
       <body className="min-h-screen flex flex-col bg-background text-text-primary selection:bg-primary/20 selection:text-primary">
         <ToastProvider>
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
-            <PublicLayout>{children}</PublicLayout>
+            <LanguageProviderServer>
+              <PublicLayout>{children}</PublicLayout>
+            </LanguageProviderServer>
           </Suspense>
         </ToastProvider>
         <SpeedInsights />

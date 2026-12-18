@@ -14,7 +14,7 @@ export default function RightContextSidebar() {
   return (
     <aside
       aria-label="Table of Contents and Quick Access"
-      className="hidden xl:block w-68 2xl:w-76 shrink-0 sticky top-16 self-start h-[calc(100vh-4rem)] overflow-y-auto border-l border-[#EAEAEA] bg-[#FFFFFF] py-6 px-4 space-y-6 sidebar-scroll"
+      className="hidden xl:block w-68 2xl:w-76 shrink-0 sticky top-16 self-start h-[calc(100vh-4rem)] overflow-y-auto border-r border-[#EAEAEA] bg-[#FFFFFF] py-6 px-4 space-y-6 sidebar-scroll"
     >
       <OnThisPage
         title={config.sectionsTitle || 'On This Page'}

@@ -20,7 +20,7 @@ export interface SidebarNavItem {
 
 export const COMMUNITY_SIDEBAR_ITEMS: SidebarNavItem[] = [
   { label: 'Overview', href: '/', icon: Home },
-  { label: 'About Bhatiya Parivar', href: '/#about', icon: Info },
+  { label: 'About Bhatiya Parivar', href: '/about', icon: Info },
   { label: 'Family Directory', href: '/families', icon: Users },
   { label: 'Family Registration', href: '/family/register', icon: UserPlus },
   { label: 'Yuva Committee', href: '/yuva-committee', icon: Award },
@@ -61,7 +61,6 @@ export function getPageContextConfig(pathname: string): PageContextConfig {
         { id: 'family-highlights', label: 'Family Highlights' },
         { id: 'latest-jobs', label: 'Job Opportunities' },
         { id: 'announcements', label: 'Announcements' },
-        { id: 'about', label: 'About Parivar' },
         { id: 'contact', label: 'Contact' },
       ],
       quickAccess: [
@@ -69,6 +68,27 @@ export function getPageContextConfig(pathname: string): PageContextConfig {
         { label: 'Family Member Login', href: '/family/login', iconName: 'log-in' },
         { label: 'Yuva Committee Register', href: '/yuva-committee/register', iconName: 'users' },
         { label: 'Yuva Committee Login', href: '/yuva-committee/login', iconName: 'shield' },
+      ],
+    };
+  }
+
+  if (pathname.startsWith('/about')) {
+    return {
+      sectionsTitle: 'On This Page',
+      sections: [
+        { id: 'about-hero', label: 'About Bhatiya Parivar' },
+        { id: 'who-we-are', label: 'Who We Are' },
+        { id: 'core-values', label: 'Our Core Values' },
+        { id: 'culture-traditions', label: 'Culture & Traditions' },
+        { id: 'community-highlights', label: 'Community Highlights' },
+        { id: 'community-leadership', label: 'Community Leadership' },
+        { id: 'join-community', label: 'Join Our Community' },
+      ],
+      quickAccess: [
+        { label: 'Family Registration', href: '/family/register', iconName: 'user-plus' },
+        { label: 'Family Member Login', href: '/family/login', iconName: 'log-in' },
+        { label: 'Yuva Committee', href: '/yuva-committee', iconName: 'users' },
+        { label: 'Events & Celebrations', href: '/events', iconName: 'calendar' },
       ],
     };
   }

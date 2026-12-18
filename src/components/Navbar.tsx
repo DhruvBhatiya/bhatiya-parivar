@@ -11,7 +11,7 @@ import BhatiyaLogo from './BhatiyaLogo';
 
 const navItems = [
   { label: 'Home', href: '/', icon: Home },
-  { label: 'About', href: '/#about', icon: Info },
+  { label: 'About', href: '/about', icon: Info },
   { label: 'Families', href: '/families', icon: Users },
   { label: 'Events', href: '/events', icon: Calendar },
   { label: 'Jobs', href: '/jobs', icon: Briefcase },
