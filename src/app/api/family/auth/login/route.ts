@@ -69,9 +69,29 @@ export async function POST(request: NextRequest) {
     });
 
     if (authError || !authData.user) {
+      if (authError?.message?.toLowerCase().includes('email not confirmed')) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'Please verify your email address via OTP before logging in.',
+          },
+          { status: 403 }
+        );
+      }
       return NextResponse.json(
         { success: false, error: 'Invalid Family Member credentials.' },
         { status: 401 }
+      );
+    }
+
+    if (!authData.user.email_confirmed_at) {
+      await supabase.auth.signOut();
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Please verify your email address via OTP before logging in.',
+        },
+        { status: 403 }
       );
     }
 

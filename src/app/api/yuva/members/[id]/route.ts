@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { requireFamilyAdmin } from '@/lib/family-auth';
 import { getMemberById, updateMemberStatus, updateMemberProfile } from '@/lib/yuva-db';
 
 export async function GET(
@@ -34,8 +36,14 @@ export async function PATCH(
   try {
     const { id } = await params;
     const body = await request.json();
+    const adminAuth = await requireFamilyAdmin();
+    const cookieStore = await cookies();
+    const memberSessionId = cookieStore.get('yuva_member_session')?.value;
 
     if (body.action === 'UPDATE_STATUS') {
+      if (!adminAuth.authorized) {
+        return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+      }
       const { status, adminName } = body;
       if (!['ACTIVE', 'INACTIVE', 'REJECTED'].includes(status)) {
         return NextResponse.json({ success: false, error: 'Invalid status.' }, { status: 400 });
@@ -45,7 +53,11 @@ export async function PATCH(
       return NextResponse.json({ success: true, message: `Member status set to ${status}.`, member: updated });
     }
 
-    // Profile field updates
+    if (!adminAuth.authorized && memberSessionId !== id) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // Profile field updates (only admins can change designation_id)
     const updated = await updateMemberProfile(id, {
       full_name: body.full_name,
       mobile: body.mobile,
@@ -53,7 +65,7 @@ export async function PATCH(
       bio: body.bio,
       profile_image: body.profile_image,
       show_contact_public: body.show_contact_public,
-      designation_id: body.designation_id,
+      ...(adminAuth.authorized ? { designation_id: body.designation_id } : {}),
     });
 
     return NextResponse.json({ success: true, message: 'Profile updated successfully.', member: updated });

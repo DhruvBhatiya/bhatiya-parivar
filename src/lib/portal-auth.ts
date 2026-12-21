@@ -94,6 +94,14 @@ export async function requireFamilyMemberSession(): Promise<
     };
   }
 
+  if (!user.email_confirmed_at) {
+    return {
+      authorized: false,
+      reason: 'UNAUTHENTICATED',
+      message: 'Please verify your email address via OTP before accessing the Family Portal.',
+    };
+  }
+
   const roles = await getUserRolesFromDb(user.id);
   if (hasAdminRole(roles) && !roles.includes('FAMILY_MEMBER')) {
     return {
@@ -178,6 +186,14 @@ export async function requireYuvaCommitteeSession(): Promise<
       authorized: false,
       reason: 'UNAUTHENTICATED',
       message: 'Please log in through the Yuva Committee Login.',
+    };
+  }
+
+  if (!user.email_confirmed_at) {
+    return {
+      authorized: false,
+      reason: 'UNAUTHENTICATED',
+      message: 'Please verify your email address via OTP before accessing the Yuva Committee Portal.',
     };
   }
 

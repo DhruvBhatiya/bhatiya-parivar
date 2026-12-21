@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireFamilyAdmin } from '@/lib/family-auth';
 import { getExpenses, recordExpense } from '@/lib/yuva-db';
 
 export async function GET() {
@@ -12,6 +13,10 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const auth = await requireFamilyAdmin();
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const {
       title,

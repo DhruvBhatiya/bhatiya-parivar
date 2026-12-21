@@ -1,8 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/family-auth';
 import { normalizeMobile } from '@/lib/portal-auth';
+import { checkRateLimit, maskEmail, recordFailedAttempt, resetAttempts } from '@/lib/auth-security';
+import {
+  clearOtpChallengeCookie,
+  getOtpChallengeCookie,
+  MAX_OTP_ATTEMPTS,
+  OTP_RESEND_COOLDOWN_SECONDS,
+  PENDING_OTP_COOKIE_NAME,
+  sendSupabaseEmailOtp,
+  setOtpChallengeCookie,
+  verifySupabaseEmailOtp,
+} from '@/lib/otp-service';
 
 export async function GET() {
   if (!isSupabaseConfigured()) {
@@ -29,6 +39,113 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    const action = typeof body.action === 'string' ? body.action : 'REGISTER';
+
+    if (action === 'VERIFY_OTP') {
+      const otp = String(body.otp || '').trim();
+      if (!/^\d{6}$/.test(otp)) {
+        return NextResponse.json(
+          { success: false, error: 'Please enter a valid 6-digit verification OTP.' },
+          { status: 400 }
+        );
+      }
+
+      const challenge = await getOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+      if (!challenge || challenge.portal !== 'family') {
+        return NextResponse.json(
+          { success: false, error: 'Verification session expired. Please register again.' },
+          { status: 400 }
+        );
+      }
+
+      const rateKey = `family-otp:${challenge.email}`;
+      const limit = checkRateLimit(rateKey, MAX_OTP_ATTEMPTS);
+      if (!limit.allowed) {
+        return NextResponse.json(
+          { success: false, error: `Too many failed attempts. Try again in ${limit.retryAfterSeconds}s.` },
+          { status: 429 }
+        );
+      }
+
+      if (challenge.attempts >= MAX_OTP_ATTEMPTS) {
+        await clearOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+        return NextResponse.json(
+          { success: false, error: 'Maximum OTP attempts exceeded. Please request a new OTP.' },
+          { status: 429 }
+        );
+      }
+
+      const verified = await verifySupabaseEmailOtp(challenge.email, otp);
+      if (!verified.ok) {
+        recordFailedAttempt(rateKey, MAX_OTP_ATTEMPTS);
+        await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+          ...challenge,
+          attempts: challenge.attempts + 1,
+        });
+        return NextResponse.json(
+          { success: false, error: 'Invalid or expired OTP. Please check your email and try again.' },
+          { status: 400 }
+        );
+      }
+
+      resetAttempts(rateKey);
+      const adminClient = createAdminClient();
+      await adminClient
+        .from('family_members')
+        .update({ registration_status: 'APPROVED' })
+        .eq('auth_user_id', challenge.userId);
+
+      await clearOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+      return NextResponse.json({
+        success: true,
+        redirectTo: '/family/dashboard',
+        message: 'Email verified successfully! Redirecting to your Family Dashboard.',
+      });
+    }
+
+    if (action === 'RESEND_OTP') {
+      const challenge = await getOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+      if (!challenge || challenge.portal !== 'family') {
+        return NextResponse.json(
+          { success: false, error: 'Verification session expired. Please register again.' },
+          { status: 400 }
+        );
+      }
+
+      const elapsed = Math.floor((Date.now() - challenge.lastSentAt) / 1000);
+      if (elapsed < OTP_RESEND_COOLDOWN_SECONDS) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Please wait ${OTP_RESEND_COOLDOWN_SECONDS - elapsed}s before requesting another OTP.`,
+          },
+          { status: 429 }
+        );
+      }
+
+      const sent = await sendSupabaseEmailOtp(challenge.email);
+      if (!sent.ok) {
+        return NextResponse.json(
+          { success: false, error: sent.error || 'Failed to resend OTP.' },
+          { status: 400 }
+        );
+      }
+
+      await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+        ...challenge,
+        attempts: 0,
+        lastSentAt: Date.now(),
+        exp: Date.now() + 10 * 60 * 1000,
+      });
+
+      return NextResponse.json({
+        success: true,
+        maskedEmail: maskEmail(challenge.email),
+        cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+        message: 'A new verification OTP has been sent to your email.',
+      });
+    }
+
     const fullName = String(body.full_name || '').trim();
     const mobileRaw = String(body.mobile || '').trim();
     const mobileDigits = normalizeMobile(mobileRaw);
@@ -57,9 +174,9 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    if (emailInput && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
+    if (!emailInput || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
       return NextResponse.json(
-        { success: false, error: 'Please enter a valid email address.' },
+        { success: false, error: 'A valid email address is required for OTP verification.' },
         { status: 400 }
       );
     }
@@ -111,8 +228,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Determine auth email (use provided email or deterministic internal email for mobile-only users)
-    const authEmail = emailInput || `family.${mobileDigits}@bhatiyaparivar.local`;
+    // Determine auth email (verified email required for OTP)
+    const authEmail = emailInput;
 
     // Check if auth user already exists in Supabase
     const { data: authUsersData } = await adminClient.auth.admin.listUsers({
@@ -134,12 +251,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create Supabase Auth user (never store plaintext passwords)
+    // Create Supabase Auth user with email_confirm: false until OTP verification succeeds
     const { data: createdAuth, error: authCreateError } = await adminClient.auth.admin.createUser({
       email: authEmail,
       password,
-      email_confirm: true,
-      user_metadata: { full_name: fullName },
+      email_confirm: false,
+      user_metadata: { full_name: fullName, portal_role: 'FAMILY_MEMBER' },
     });
 
     if (authCreateError || !createdAuth.user) {
@@ -265,17 +382,28 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Sign in the newly registered user
-      const supabase = await createServerSupabaseClient();
-      await supabase.auth.signInWithPassword({ email: authEmail, password });
+      // Send Email OTP and hold login until OTP is verified
+      const otpResult = await sendSupabaseEmailOtp(authEmail);
+      if (!otpResult.ok) {
+        throw new Error(otpResult.error || 'Failed to send verification OTP.');
+      }
+
+      await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+        portal: 'family',
+        email: authEmail,
+        userId: authUserId,
+        attempts: 0,
+        lastSentAt: Date.now(),
+        exp: Date.now() + 10 * 60 * 1000,
+      });
 
       return NextResponse.json(
         {
           success: true,
-          redirectTo: '/family/dashboard',
-          registrationStatus: 'PENDING',
-          message:
-            'Family Member registration submitted! Your account is pending Admin approval.',
+          step: 'OTP_REQUIRED',
+          maskedEmail: maskEmail(authEmail),
+          cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+          message: 'Verification OTP sent to your email. Please enter the 6-digit code to activate your account.',
         },
         { status: 201 }
       );

@@ -6,6 +6,7 @@ import { PublicFamilySummary } from '@/types/family';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { DotPattern } from '@/components/magicui/dot-pattern';
+import PageSection from '@/components/layout/PageSection';
 
 export default function PublicFamiliesDirectoryPage() {
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -51,7 +52,8 @@ export default function PublicFamiliesDirectoryPage() {
   }, [families, search, city]);
 
   return (
-    <div className="relative py-12 sm:py-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 overflow-hidden">
+    <div className="relative w-full overflow-hidden">
+      <PageSection index={0} className="relative">
       <DotPattern className="opacity-20 [mask-image:radial-gradient(600px_circle_at_top,white,transparent)]" />
       <BlurFade inView>
       <div className="text-center max-w-2xl mx-auto space-y-2 relative z-10">
@@ -67,6 +69,9 @@ export default function PublicFamiliesDirectoryPage() {
         </p>
       </div>
       </BlurFade>
+      </PageSection>
+
+      <PageSection index={1} noBorder>
 
       {enabled === null ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -163,6 +168,7 @@ export default function PublicFamiliesDirectoryPage() {
           )}
         </>
       )}
+      </PageSection>
     </div>
   );
 }

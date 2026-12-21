@@ -11,6 +11,7 @@ import CommunityHighlightsSection from '@/components/home/CommunityHighlightsSec
 import LatestJobsSection from '@/components/home/LatestJobsSection';
 import RegistrationCtaSection from '@/components/home/RegistrationCtaSection';
 import ContactSection from '@/components/ContactSection';
+import PageSection from '@/components/layout/PageSection';
 import { EventItem } from '@/types';
 import { PublicFamilySummary } from '@/types/family';
 import { JobListing } from '@/types/jobs';
@@ -61,45 +62,67 @@ export default function HomePageClient({ committeeMembers }: HomePageClientProps
   const totalMembersCount = Math.max(totalFamilyMembers, committeeMembers.length);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
-      {/* 1–4. Breadcrumb, Welcome Heading, Intro & Hero Banner */}
-      <HeroSection />
+    <div className="w-full">
+      {/* 1. Breadcrumb, Welcome Heading, Intro & Hero Banner */}
+      <PageSection index={0}>
+        <HeroSection />
+      </PageSection>
 
-      {/* Community Announcement & Notice Board (immediately below slider) */}
-      <NoticeBoardSection />
+      {/* 2. Community Announcement & Notice Board */}
+      <PageSection index={1}>
+        <NoticeBoardSection />
+      </PageSection>
 
-      {/* 5. Community Statistics (Live Data Only) */}
-      <CommunityStatsSection
-        totalMembers={totalMembersCount}
-        totalFamilies={families.length}
-        totalEvents={events.length}
-        yuvaMembersCount={committeeMembers.length}
-        loading={loading}
-      />
+      {/* 3. Community Statistics (Live Data Only) */}
+      <PageSection index={2}>
+        <CommunityStatsSection
+          totalMembers={totalMembersCount}
+          totalFamilies={families.length}
+          totalEvents={events.length}
+          yuvaMembersCount={committeeMembers.length}
+          loading={loading}
+        />
+      </PageSection>
 
-      {/* 6. Latest Community Updates */}
-      <LatestUpdatesSection events={events} loading={loading} />
+      {/* 4. Latest Community Updates */}
+      <PageSection index={3}>
+        <LatestUpdatesSection events={events} loading={loading} />
+      </PageSection>
 
-      {/* 7. Upcoming & Recent Events */}
-      <UpcomingEventsSection events={events} loading={loading} />
+      {/* 5. Upcoming & Recent Events */}
+      <PageSection index={4}>
+        <UpcomingEventsSection events={events} loading={loading} />
+      </PageSection>
 
-      {/* 8. Yuva Committee Highlights */}
-      <LeadershipSection committeeMembers={committeeMembers} />
+      {/* 6. Yuva Committee Highlights */}
+      <PageSection index={5}>
+        <LeadershipSection committeeMembers={committeeMembers} />
+      </PageSection>
 
-      {/* 9. Family & Community Highlights */}
-      <CommunityHighlightsSection
-        families={families}
-        committeeMembers={committeeMembers}
-        familiesEnabled={familiesEnabled}
-        loading={loading}
-      />
+      {/* 7. Family & Community Highlights */}
+      <PageSection index={6}>
+        <CommunityHighlightsSection
+          families={families}
+          committeeMembers={committeeMembers}
+          familiesEnabled={familiesEnabled}
+          loading={loading}
+        />
+      </PageSection>
 
-      {/* 10. Latest Job Opportunities */}
-      <LatestJobsSection jobs={jobs} loading={loading} />
+      {/* 8. Latest Job Opportunities */}
+      <PageSection index={7}>
+        <LatestJobsSection jobs={jobs} loading={loading} />
+      </PageSection>
 
-      {/* 12. Community Call-to-Action & Contact */}
-      <RegistrationCtaSection />
-      <ContactSection />
+      {/* 9. Community Call-to-Action */}
+      <PageSection index={8}>
+        <RegistrationCtaSection />
+      </PageSection>
+
+      {/* 10. Contact */}
+      <PageSection index={9} noBorder>
+        <ContactSection />
+      </PageSection>
     </div>
   );
 }

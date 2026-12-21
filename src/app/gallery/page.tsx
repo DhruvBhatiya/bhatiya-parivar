@@ -7,6 +7,7 @@ import PhotoLightbox from '@/components/PhotoLightbox';
 import { Photo } from '@/types';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { DotPattern } from '@/components/magicui/dot-pattern';
+import PageSection from '@/components/layout/PageSection';
 
 const CATEGORIES = ['All', 'Landscape', 'Street', 'Architecture', 'Portraits', 'Studio'];
 
@@ -46,11 +47,10 @@ export default function GalleryPage() {
   }, [photos, selectedCategory]);
 
   return (
-    <div className="py-12 sm:py-20 relative overflow-hidden">
+    <div className="relative w-full overflow-hidden">
+      <PageSection index={0} className="relative space-y-8">
       <DotPattern className="opacity-20 [mask-image:radial-gradient(600px_circle_at_top,white,transparent)]" />
-      <div className="absolute top-10 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12 relative z-10">
+      <div className="space-y-8 relative z-10">
         {/* Header */}
         <BlurFade inView>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -109,7 +109,10 @@ export default function GalleryPage() {
             );
           })}
         </div>
+        </div>
+      </PageSection>
 
+      <PageSection index={1} noBorder>
         {/* Gallery Content */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -200,7 +203,7 @@ export default function GalleryPage() {
             ))}
           </div>
         )}
-      </div>
+      </PageSection>
 
       {/* Lightbox Modal */}
       <PhotoLightbox

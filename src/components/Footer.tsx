@@ -159,7 +159,7 @@ export default function Footer() {
           <div className="flex items-center gap-1">
             <span>Powered with</span>
             <Heart className="w-3.5 h-3.5 text-[#D4A84F] fill-[#D4A84F] inline mx-0.5" />
-            <span>Next.js App Router, Tailwind CSS & Google Drive API</span>
+            <span></span>
           </div>
         </div>
       </div>

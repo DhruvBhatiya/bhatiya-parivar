@@ -16,6 +16,7 @@ import { BlurFade } from '@/components/magicui/blur-fade';
 import { DotPattern } from '@/components/magicui/dot-pattern';
 import JobCard, { isClosingSoon } from '@/components/jobs/JobCard';
 import { JobCategory, JobListing } from '@/types/jobs';
+import PageSection from '@/components/layout/PageSection';
 
 interface JobsListingClientProps {
   initialJobs: JobListing[];
@@ -167,7 +168,8 @@ export default function JobsListingClient({
     : null;
 
   return (
-    <div className="relative py-10 sm:py-14 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10 overflow-hidden">
+    <div className="relative w-full overflow-hidden">
+      <PageSection index={0} className="relative space-y-8">
       <DotPattern className="opacity-20 [mask-image:radial-gradient(650px_circle_at_top,white,transparent)]" />
 
       {/* Header Section */}
@@ -347,9 +349,11 @@ export default function JobsListingClient({
           </select>
         </div>
       </section>
+      </PageSection>
 
       {/* Closing Soon Section */}
       {closingSoonJobs.length > 0 && (
+        <PageSection index={1}>
         <section className="relative z-10 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg sm:text-xl font-black text-[#142B4A] dark:text-white flex items-center gap-2">
@@ -363,9 +367,11 @@ export default function JobsListingClient({
             ))}
           </div>
         </section>
+        </PageSection>
       )}
 
       {/* Latest Jobs Section */}
+      <PageSection index={closingSoonJobs.length > 0 ? 2 : 1} noBorder>
       <section className="relative z-10 space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg sm:text-xl font-black text-[#142B4A] dark:text-white flex items-center gap-2">
@@ -430,6 +436,7 @@ export default function JobsListingClient({
           </>
         )}
       </section>
+      </PageSection>
     </div>
   );
 }

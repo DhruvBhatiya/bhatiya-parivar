@@ -40,6 +40,7 @@ export default function FamilyLoginPage() {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Family login failed.');
       }
+      window.dispatchEvent(new Event('bhatiya-auth-changed'));
       router.push(data.redirectTo || '/family/dashboard');
       router.refresh();
     } catch (err: unknown) {

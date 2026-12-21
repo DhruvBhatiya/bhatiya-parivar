@@ -15,10 +15,13 @@ import {
   ShieldCheck,
   Lock,
   ArrowRight,
+  LogOut,
+  LayoutDashboard,
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 
 interface PublicHeaderProps {
   mobileMenuOpen: boolean;
@@ -32,6 +35,7 @@ export default function PublicHeader({
   const pathname = usePathname();
   const router = useRouter();
   const { messages } = useLanguage();
+  const { session, loading: authLoading, logout } = useAuthSession();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [loginMenuOpen, setLoginMenuOpen] = useState(false);
@@ -136,7 +140,7 @@ export default function PublicHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative h-full inline-flex items-center px-3 text-sm transition-colors whitespace-nowrap ${
+                className={`relative h-full inline-flex items-center px-3 text-[15px] leading-[20px] lg:text-[16px] lg:leading-[22px] transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[#142B4A] font-semibold'
                     : 'text-[#263238] font-medium hover:text-[#142B4A]'
@@ -211,7 +215,74 @@ export default function PublicHeader({
           {/* Language Selector */}
           <LanguageSwitcher />
 
-          {/* Login Button: White background, Navy text, subtle Gold border */}
+          {/* Dynamic Auth Area: User Menu + Logout when logged in, Login dropdown when logged out */}
+          {!authLoading && session.authenticated ? (
+            <div ref={loginRef} className="relative flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLoginMenuOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#142B4A] bg-[#FAF8F2] border border-[#D4A84F] hover:bg-[#f3eedf] transition-colors cursor-pointer whitespace-nowrap max-w-[180px]"
+                aria-expanded={loginMenuOpen}
+                aria-haspopup="menu"
+              >
+                <User className="w-3.5 h-3.5 text-[#142B4A] shrink-0" />
+                <span className="truncate">{session.displayName || 'Account'}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#64748B] shrink-0 transition-transform duration-150 ${
+                    loginMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {loginMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 top-full mt-2 w-60 rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] shadow-lg p-1.5 z-50 space-y-0.5"
+                >
+                  <div className="px-3 py-2 border-b border-[#EAEAEA]">
+                    <p className="text-xs font-bold text-[#142B4A] truncate">
+                      {session.displayName || 'Signed In'}
+                    </p>
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      {session.role === 'admin'
+                        ? 'Administrator'
+                        : session.role === 'committee_member'
+                        ? 'Yuva Committee'
+                        : 'Family Member'}
+                    </p>
+                  </div>
+                  {session.dashboardHref && (
+                    <Link
+                      href={session.dashboardHref}
+                      role="menuitem"
+                      onClick={() => setLoginMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#263238] hover:bg-[#F7F7F7] hover:text-[#142B4A] transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        <LayoutDashboard className="w-3.5 h-3.5 text-[#D4A84F]" />
+                        <span>Go to Dashboard</span>
+                      </span>
+                      <ArrowRight className="w-3 h-3 text-[#64748B]" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setLoginMenuOpen(false);
+                      void logout('/');
+                    }}
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2">
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Logout</span>
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
           <div ref={loginRef} className="relative">
             <button
               type="button"
@@ -312,6 +383,7 @@ export default function PublicHeader({
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
     </header>

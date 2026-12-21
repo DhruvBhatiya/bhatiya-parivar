@@ -12,6 +12,7 @@ import {
 import { getPublicAnnouncements } from '@/lib/announcements-db';
 import { getServerLocale, getMessages } from '@/i18n/server';
 import { pickLocalizedText } from '@/i18n/config';
+import PageSection from '@/components/layout/PageSection';
 
 export const metadata: Metadata = {
   title: 'Community Announcements & Notice Board | Bhatiya Parivar',
@@ -36,7 +37,8 @@ export default async function AnnouncementsPage() {
   const announcements = await getPublicAnnouncements();
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <div className="w-full">
+      <PageSection index={0}>
       <div className="space-y-2">
         <Link
           href="/"
@@ -58,6 +60,9 @@ export default async function AnnouncementsPage() {
           {messages.noticeBoard.subtitle}
         </p>
       </div>
+      </PageSection>
+
+      <PageSection index={1} noBorder>
 
       {announcements.length === 0 ? (
         <div className="rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-10 text-center space-y-2">
@@ -114,6 +119,7 @@ export default async function AnnouncementsPage() {
           ))}
         </div>
       )}
+      </PageSection>
     </div>
   );
 }

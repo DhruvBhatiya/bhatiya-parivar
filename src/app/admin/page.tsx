@@ -48,6 +48,7 @@ import FinancialLedgerAuditTab from '@/components/admin/yuva/FinancialLedgerAudi
 import FamilyManagementClient from '@/components/admin/family/FamilyManagementClient';
 import BirthdayAdminTab from '@/components/admin/family/BirthdayAdminTab';
 import YuvaCommitteeMembersClient from '@/components/admin/yuva/YuvaCommitteeMembersClient';
+import AdminAuthGate from '@/components/admin/family/AdminAuthGate';
 import { YouTubeVideo, Photo, EventItem } from '@/types';
 import { compressImage } from '@/lib/image-compression';
 import { DotPattern } from '@/components/magicui/dot-pattern';
@@ -456,68 +457,9 @@ export default function AdminPage() {
     );
   }
 
-  // Login Gate
+  // Login Gate: redirect to /admin/login (2-step Username + Password + Email OTP)
   if (!isAuthenticated) {
-    return (
-      <div className="relative min-h-[calc(100vh-4.5rem)] py-16 sm:py-24 px-4 flex items-center justify-center overflow-hidden">
-        <DotPattern className="opacity-30 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)] -z-10" />
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10" />
-        <BlurFade inView className="max-w-md w-full">
-          <div className="relative overflow-hidden w-full p-8 rounded-3xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-2xl space-y-6">
-            <BorderBeam size={140} duration={10} colorFrom="#142B4A" colorTo="#D4A84F" />
-          <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-md">
-              <Shield className="w-7 h-7" />
-            </div>
-            <h1 className="text-2xl font-black text-text-primary">
-              Creator Studio Login
-            </h1>
-            <p className="text-xs text-text-secondary">
-              Enter your admin passphrase to manage YouTube uploads, channel feed, and photo gallery.
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-text-secondary">
-                Admin Passphrase
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="password"
-                  required
-                  placeholder="Enter admin password (default: admin)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-surface-subtle text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
-                />
-              </div>
-            </div>
-
-            <ShimmerButton
-              type="submit"
-              disabled={authLoading}
-              className="w-full gap-2 py-3 px-4 font-semibold disabled:opacity-50"
-            >
-              {authLoading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : (
-                <>
-                  <Key className="w-4 h-4" />
-                  <span>Authenticate Session</span>
-                </>
-              )}
-            </ShimmerButton>
-          </form>
-
-          <div className="p-3 rounded-xl bg-surface-subtle border border-border text-[11px] text-text-muted text-center leading-relaxed">
-            Tip: Default password is <span className="font-mono text-primary font-bold">admin</span>. You can customize this in your <code className="text-text-primary font-mono">.env</code> file under <code className="text-text-primary font-mono">ADMIN_PASSWORD</code>.
-          </div>
-          </div>
-        </BlurFade>
-      </div>
-    );
+    return <AdminAuthGate>{null}</AdminAuthGate>;
   }
 
   // Authenticated Admin Dashboard
