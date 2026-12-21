@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import FamilyDetailsClient from '@/components/admin/family/FamilyDetailsClient';
+import AdminAuthGate from '@/components/admin/family/AdminAuthGate';
 
 export default function FamilyDetailsPage({
   params,
@@ -15,7 +16,9 @@ export default function FamilyDetailsPage({
         </div>
       }
     >
-      <FamilyDetailsClient params={params} />
+      <AdminAuthGate>
+        <FamilyDetailsClient params={params} />
+      </AdminAuthGate>
     </Suspense>
   );
 }

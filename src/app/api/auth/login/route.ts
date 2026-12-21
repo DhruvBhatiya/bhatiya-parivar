@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { verifyAdminPassword, setAdminSession } from '@/lib/auth';
 import { isSupabaseConfigured } from '@/lib/family-auth';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { readYuvaDb } from '@/lib/yuva-db';
 
 const MEMBER_COOKIE_NAME = 'yuva_member_session';
-const ADMIN_ROLES = ['SUPER_ADMIN', 'COMMITTEE_ADMIN', 'TREASURER', 'SECRETARY'];
 
 export async function POST(request: NextRequest) {
   try {
@@ -23,6 +20,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (requestedRole === 'ADMIN') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Administrator login requires username, password, and Email OTP at /admin/login.',
+        },
+        { status: 403 }
+      );
+    }
     // 1. Attempt Supabase Auth if configured and identifier is an email
     if (isSupabaseConfigured() && identifier.includes('@')) {
       try {
@@ -33,35 +39,6 @@ export async function POST(request: NextRequest) {
         });
 
         if (!authError && authData.user) {
-          const adminClient = createAdminClient();
-          const { data: roles } = await adminClient
-            .from('user_roles')
-            .select('role')
-            .eq('user_id', authData.user.id);
-
-          const userRoles = (roles || []).map((r: { role: string }) => r.role);
-          const isActualAdmin = userRoles.some((r) => ADMIN_ROLES.includes(r));
-
-          if (requestedRole === 'ADMIN') {
-            if (!isActualAdmin) {
-              await supabase.auth.signOut();
-              return NextResponse.json(
-                {
-                  success: false,
-                  error: 'Access denied: Your account does not have Administrator privileges.',
-                },
-                { status: 403 }
-              );
-            }
-            await setAdminSession();
-            return NextResponse.json({
-              success: true,
-              role: 'ADMIN',
-              redirectTo: '/admin/dashboard',
-              message: 'Authenticated as Administrator.',
-            });
-          }
-
           // Member login via Supabase Auth
           const db = readYuvaDb();
           const matchedProfile = db.profiles.find(
@@ -90,31 +67,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 2. Role-specific fallback verification
-    if (requestedRole === 'ADMIN') {
-      const configuredAdminEmail = (process.env.ADMIN_EMAIL || 'admin@bhatiyaparivar.com').toLowerCase();
-      const normalizedId = identifier.toLowerCase();
-      const isValidAdminId = normalizedId === 'admin' || normalizedId === configuredAdminEmail;
-      const isValidPassword = await verifyAdminPassword(password);
-
-      if (!isValidAdminId || !isValidPassword) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: 'Invalid administrator credentials or insufficient permissions.',
-          },
-          { status: 401 }
-        );
-      }
-
-      await setAdminSession();
-      return NextResponse.json({
-        success: true,
-        role: 'ADMIN',
-        redirectTo: '/admin/dashboard',
-        message: 'Authenticated as Administrator.',
-      });
-    }
+    // 2. Member fallback verification
 
     // 3. Member login via existing member directory (email or mobile)
     const db = readYuvaDb();

@@ -24,6 +24,7 @@ import { NumberTicker } from '@/components/magicui/number-ticker';
 import { PublicYuvaCommitteeMember } from '@/lib/yuva-committee-db';
 import { Photo } from '@/types';
 import { useLanguage } from '@/i18n/LanguageContext';
+import PageSection from '@/components/layout/PageSection';
 
 interface AboutPageClientProps {
   committeeMembers: PublicYuvaCommitteeMember[];
@@ -148,8 +149,9 @@ export default function AboutPageClient({
   const galleryPhotos = photos.slice(0, 4);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
+    <div className="w-full">
       {/* A. Hero Section */}
+      <PageSection index={0}>
       <BlurFade inView>
         <section className="relative overflow-hidden rounded-3xl border border-[#EAEAEA] bg-[#FFFFFF] p-6 sm:p-10 lg:p-12 shadow-xs">
           <BorderBeam
@@ -208,8 +210,10 @@ export default function AboutPageClient({
           </div>
         </section>
       </BlurFade>
+      </PageSection>
 
       {/* B. Who We Are */}
+      <PageSection index={1}>
       <BlurFade delay={0.05} inView>
         <section className="scroll-mt-20 space-y-5 pt-2">
           <div className="flex items-center gap-2.5">
@@ -253,8 +257,10 @@ export default function AboutPageClient({
           </div>
         </section>
       </BlurFade>
+      </PageSection>
 
       {/* D & E. Our Core Values */}
+      <PageSection index={2}>
       <BlurFade delay={0.08} inView>
         <section className="scroll-mt-20 space-y-5">
           <div className="flex items-center gap-2.5">
@@ -296,8 +302,10 @@ export default function AboutPageClient({
           </div>
         </section>
       </BlurFade>
+      </PageSection>
 
       {/* F. Our Culture and Traditions */}
+      <PageSection index={3}>
       <BlurFade delay={0.1} inView>
         <section className="scroll-mt-20 space-y-6">
           <div className="flex items-center gap-2.5">
@@ -392,9 +400,11 @@ export default function AboutPageClient({
           )}
         </section>
       </BlurFade>
+      </PageSection>
 
       {/* G. Community Highlights (Verified Live Stats Only) */}
       {stats.length > 0 && (
+        <PageSection index={4}>
         <BlurFade delay={0.12} inView>
           <section className="scroll-mt-20 space-y-5">
             <div className="flex items-center gap-2.5">
@@ -435,10 +445,12 @@ export default function AboutPageClient({
             </div>
           </section>
         </BlurFade>
+        </PageSection>
       )}
 
       {/* H. Community Leadership (Live Yuva Committee Data Only) */}
       {featuredLeadership.length > 0 && (
+        <PageSection index={5}>
         <BlurFade delay={0.14} inView>
           <section className="scroll-mt-20 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -488,9 +500,11 @@ export default function AboutPageClient({
             </div>
           </section>
         </BlurFade>
+        </PageSection>
       )}
 
       {/* I. Join Our Community CTA */}
+      <PageSection index={6} noBorder>
       <BlurFade delay={0.16} inView>
         <section className="scroll-mt-20 rounded-3xl border border-[#EAEAEA] bg-[#FAF8F2] p-6 sm:p-8 lg:p-10 space-y-5">
           <div className="space-y-2 max-w-2xl">
@@ -532,6 +546,7 @@ export default function AboutPageClient({
           </div>
         </section>
       </BlurFade>
+      </PageSection>
     </div>
   );
 }

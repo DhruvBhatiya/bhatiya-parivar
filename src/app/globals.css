@@ -164,13 +164,180 @@
 body {
   background-color: #FFFFFF;
   color: #263238;
-  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), 'Inter', var(--font-noto-gujarati), sans-serif !important;
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: clip;
 }
 
 .font-heading {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-poppins), 'Poppins', var(--font-noto-gujarati), sans-serif !important;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-inter), 'Inter', var(--font-noto-gujarati), sans-serif !important;
+    font-size: 16px;
+    line-height: 27px;
+    font-weight: 400;
+  }
+
+  p, a, li, span {
+    font-family: var(--font-inter), 'Inter', var(--font-noto-gujarati), sans-serif !important;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 27px;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), 'Poppins', var(--font-noto-gujarati), sans-serif !important;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+
+  h5 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+
+  h6 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+
+  figcaption,
+  caption {
+    font-family: var(--font-inter), 'Inter', var(--font-noto-gujarati), sans-serif !important;
+    font-size: 15px;
+    line-height: 19px;
+    font-weight: 400;
+  }
+
+  button,
+  [role="button"] {
+    font-family: var(--font-inter), 'Inter', var(--font-noto-gujarati), sans-serif !important;
+    font-size: 16px;
+    line-height: 19px;
+    font-weight: 600;
+  }
+
+  /* Tablet (>= 768px) */
+  @media (min-width: 768px) {
+    body,
+    p {
+      font-size: 17px;
+      line-height: 27px;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 50px;
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 30px;
+    }
+
+    h4 {
+      font-size: 18px;
+      line-height: 26px;
+    }
+
+    h5 {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    h6 {
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+
+  /* Desktop (>= 1024px) */
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 45px;
+      line-height: 58px;
+    }
+
+    h2 {
+      font-size: 32px;
+      line-height: 44px;
+    }
+
+    h3 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    h4 {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    h5 {
+      font-size: 17px;
+      line-height: 24px;
+    }
+
+    h6 {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    button,
+    [role="button"] {
+      font-size: 17px;
+      line-height: 20px;
+    }
+  }
+}
+
+.text-secondary-desc {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 400;
+}
+
+.text-caption {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 400;
 }
 
 /* Subtle slim scrollbar for sticky sidebars */
@@ -324,4 +491,41 @@ html[lang="gu"],
 html[lang="gu"] body {
   font-family: var(--font-noto-gujarati), var(--font-poppins), sans-serif;
   line-height: 1.65;
+}
+
+/* Alternating Public Section Backgrounds */
+.section-band-odd {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+  transition: background-color 200ms ease;
+}
+
+.section-band-even {
+  background-color: #faf8f2;
+  border-bottom: 1px solid #eaeaea;
+  transition: background-color 200ms ease;
+}
+
+.section-band-cool {
+  background-color: #f5f7fa;
+  border-bottom: 1px solid #eaeaea;
+  transition: background-color 200ms ease;
+}
+
+.section-band-gold {
+  background-color: #fcf9f1;
+  border-bottom: 1px solid #eaeaea;
+  transition: background-color 200ms ease;
+}
+
+.dark .section-band-odd {
+  background-color: var(--background);
+  border-bottom-color: var(--border);
+}
+
+.dark .section-band-even,
+.dark .section-band-cool,
+.dark .section-band-gold {
+  background-color: var(--background-alt);
+  border-bottom-color: var(--border);
 }

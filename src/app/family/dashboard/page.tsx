@@ -190,15 +190,6 @@ export default function FamilyDashboardPage() {
             {family ? `${family.family_name} (${family.family_code}) • ${family.city}` : 'Bhatiya Parivar Family Member'}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer self-start sm:self-auto"
-        >
-          <LogOut className="w-4 h-4 text-[#D4A84F]" />
-          <span>Logout</span>
-        </button>
       </div>
 
       {/* Quick Community Links */}

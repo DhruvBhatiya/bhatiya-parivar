@@ -3,11 +3,12 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, LogIn, UserPlus, ShieldCheck, Users, Lock } from 'lucide-react';
+import { X, LogIn, UserPlus, ShieldCheck, Users, Lock, LayoutDashboard, LogOut } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
 import { COMMUNITY_SIDEBAR_ITEMS } from './sidebar-config';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useAuthSession } from '@/components/auth/AuthProvider';
 
 interface MobileNavigationProps {
   open: boolean;
@@ -17,6 +18,7 @@ interface MobileNavigationProps {
 export default function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const pathname = usePathname();
   const { messages } = useLanguage();
+  const { session, loading: authLoading, logout } = useAuthSession();
 
   useEffect(() => {
     onClose();
@@ -112,6 +114,35 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
               </div>
 
               <div className="pt-4 border-t border-[#EAEAEA] space-y-2">
+                {!authLoading && session.authenticated ? (
+                  <>
+                    <div className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      {session.displayName || 'Account'}
+                    </div>
+                    {session.dashboardHref && (
+                      <Link
+                        href={session.dashboardHref}
+                        onClick={onClose}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#142B4A] bg-[#FAF8F2] border border-[#D4A84F]"
+                      >
+                        <LayoutDashboard className="w-4 h-4 text-[#D4A84F]" />
+                        <span>Go to Dashboard</span>
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        void logout('/');
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-white bg-[#142B4A] hover:bg-[#1D3B61] cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4 text-[#D4A84F]" />
+                      <span>Logout</span>
+                    </button>
+                  </>
+                ) : (
+                <>
                 <div className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                   {messages.nav.memberPortals}
                 </div>
@@ -155,6 +186,8 @@ export default function MobileNavigation({ open, onClose }: MobileNavigationProp
                   <Lock className="w-4 h-4 text-[#D4A84F]" />
                   <span>{messages.nav.adminLogin}</span>
                 </Link>
+                </>
+                )}
               </div>
             </div>
           </motion.aside>

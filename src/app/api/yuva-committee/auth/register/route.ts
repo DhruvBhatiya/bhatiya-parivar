@@ -1,8 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/family-auth';
 import { normalizeMobile } from '@/lib/portal-auth';
+import { checkRateLimit, maskEmail, recordFailedAttempt, resetAttempts } from '@/lib/auth-security';
+import {
+  clearOtpChallengeCookie,
+  getOtpChallengeCookie,
+  MAX_OTP_ATTEMPTS,
+  OTP_RESEND_COOLDOWN_SECONDS,
+  PENDING_OTP_COOKIE_NAME,
+  sendSupabaseEmailOtp,
+  setOtpChallengeCookie,
+  verifySupabaseEmailOtp,
+} from '@/lib/otp-service';
 
 export async function GET(request: NextRequest) {
   if (!isSupabaseConfigured()) {
@@ -54,6 +64,120 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = (await request.json()) as Record<string, unknown>;
+    const action = typeof body.action === 'string' ? body.action : 'REGISTER';
+
+    if (action === 'VERIFY_OTP') {
+      const otp = String(body.otp || '').trim();
+      if (!/^\d{6}$/.test(otp)) {
+        return NextResponse.json(
+          { success: false, error: 'Please enter a valid 6-digit verification OTP.' },
+          { status: 400 }
+        );
+      }
+
+      const challenge = await getOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+      if (!challenge || challenge.portal !== 'yuva') {
+        return NextResponse.json(
+          { success: false, error: 'Verification session expired. Please register again.' },
+          { status: 400 }
+        );
+      }
+
+      const rateKey = `yuva-otp:${challenge.email}`;
+      const limit = checkRateLimit(rateKey, MAX_OTP_ATTEMPTS);
+      if (!limit.allowed) {
+        return NextResponse.json(
+          { success: false, error: `Too many failed attempts. Try again in ${limit.retryAfterSeconds}s.` },
+          { status: 429 }
+        );
+      }
+
+      if (challenge.attempts >= MAX_OTP_ATTEMPTS) {
+        await clearOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+        return NextResponse.json(
+          { success: false, error: 'Maximum OTP attempts exceeded. Please request a new OTP.' },
+          { status: 429 }
+        );
+      }
+
+      const verified = await verifySupabaseEmailOtp(challenge.email, otp);
+      if (!verified.ok) {
+        recordFailedAttempt(rateKey, MAX_OTP_ATTEMPTS);
+        await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+          ...challenge,
+          attempts: challenge.attempts + 1,
+        });
+        return NextResponse.json(
+          { success: false, error: 'Invalid or expired OTP. Please check your email and try again.' },
+          { status: 400 }
+        );
+      }
+
+      resetAttempts(rateKey);
+      const adminClient = createAdminClient();
+      const { data: cm } = await adminClient
+        .from('yuva_committee_members')
+        .select('registration_status')
+        .eq('auth_user_id', challenge.userId)
+        .maybeSingle();
+
+      const regStatus = (cm?.registration_status as 'PENDING' | 'APPROVED') || 'PENDING';
+      await clearOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+
+      return NextResponse.json({
+        success: true,
+        redirectTo: '/yuva-committee/dashboard',
+        registrationStatus: regStatus,
+        message:
+          regStatus === 'APPROVED'
+            ? 'Email verified and Yuva Committee account activated! Redirecting to dashboard.'
+            : 'Email verified! Your Yuva Committee registration is awaiting Admin approval.',
+      });
+    }
+
+    if (action === 'RESEND_OTP') {
+      const challenge = await getOtpChallengeCookie(PENDING_OTP_COOKIE_NAME);
+      if (!challenge || challenge.portal !== 'yuva') {
+        return NextResponse.json(
+          { success: false, error: 'Verification session expired. Please register again.' },
+          { status: 400 }
+        );
+      }
+
+      const elapsed = Math.floor((Date.now() - challenge.lastSentAt) / 1000);
+      if (elapsed < OTP_RESEND_COOLDOWN_SECONDS) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Please wait ${OTP_RESEND_COOLDOWN_SECONDS - elapsed}s before requesting another OTP.`,
+          },
+          { status: 429 }
+        );
+      }
+
+      const sent = await sendSupabaseEmailOtp(challenge.email);
+      if (!sent.ok) {
+        return NextResponse.json(
+          { success: false, error: sent.error || 'Failed to resend OTP.' },
+          { status: 400 }
+        );
+      }
+
+      await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+        ...challenge,
+        attempts: 0,
+        lastSentAt: Date.now(),
+        exp: Date.now() + 10 * 60 * 1000,
+      });
+
+      return NextResponse.json({
+        success: true,
+        maskedEmail: maskEmail(challenge.email),
+        cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+        message: 'A new verification OTP has been sent to your email.',
+      });
+    }
+
     const fullName = String(body.full_name || '').trim();
     const mobileRaw = String(body.mobile || '').trim();
     const mobileDigits = normalizeMobile(mobileRaw);
@@ -132,12 +256,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create Supabase Auth user
+    // Create Supabase Auth user with email_confirm: false until OTP verification succeeds
     const { data: createdAuth, error: authCreateError } = await adminClient.auth.admin.createUser({
       email,
       password,
-      email_confirm: true,
-      user_metadata: { full_name: fullName },
+      email_confirm: false,
+      user_metadata: { full_name: fullName, portal_role: 'YUVA_COMMITTEE_MEMBER' },
     });
 
     if (authCreateError || !createdAuth.user) {
@@ -193,18 +317,28 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      const supabase = await createServerSupabaseClient();
-      await supabase.auth.signInWithPassword({ email, password });
+      const otpResult = await sendSupabaseEmailOtp(email);
+      if (!otpResult.ok) {
+        throw new Error(otpResult.error || 'Failed to send verification OTP.');
+      }
+
+      await setOtpChallengeCookie(PENDING_OTP_COOKIE_NAME, {
+        portal: 'yuva',
+        email,
+        userId: authUserId,
+        attempts: 0,
+        lastSentAt: Date.now(),
+        exp: Date.now() + 10 * 60 * 1000,
+      });
 
       return NextResponse.json(
         {
           success: true,
-          redirectTo: '/yuva-committee/dashboard',
+          step: 'OTP_REQUIRED',
+          maskedEmail: maskEmail(email),
+          cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
           registrationStatus,
-          message:
-            registrationStatus === 'APPROVED'
-              ? 'Yuva Committee account activated! Redirecting to your dashboard.'
-              : 'Yuva Committee registration submitted! Awaiting Admin approval.',
+          message: 'Verification OTP sent to your email. Please enter the 6-digit code to verify your email.',
         },
         { status: 201 }
       );

@@ -1,10 +1,18 @@
 import { NextResponse } from 'next/server';
+import { requireFamilyAdmin } from '@/lib/family-auth';
 import { getMembers, getAllMembersForAdmin, createMemberProfile } from '@/lib/yuva-db';
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const isAdmin = searchParams.get('admin') === 'true';
+
+    if (isAdmin) {
+      const auth = await requireFamilyAdmin();
+      if (!auth.authorized) {
+        return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+      }
+    }
 
     const members = isAdmin ? await getAllMembersForAdmin() : await getMembers(false);
     return NextResponse.json({ success: true, members });

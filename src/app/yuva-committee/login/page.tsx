@@ -40,6 +40,7 @@ export default function YuvaCommitteeLoginPage() {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Yuva Committee login failed.');
       }
+      window.dispatchEvent(new Event('bhatiya-auth-changed'));
       router.push(data.redirectTo || '/yuva-committee/dashboard');
       router.refresh();
     } catch (err: unknown) {

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireFamilyAdmin } from '@/lib/family-auth';
 import {
   getMonthlyContributions,
   generateMonthlyDues,
@@ -25,6 +26,10 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const auth = await requireFamilyAdmin();
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const { month, year } = body;
 
@@ -45,6 +50,10 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
+    const auth = await requireFamilyAdmin();
+    if (!auth.authorized) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const { amount, due_day, is_active } = body;
 

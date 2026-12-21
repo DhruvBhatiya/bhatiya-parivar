@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import BhatiyaLogo from '@/components/BhatiyaLogo';
+import EmailOtpVerificationCard from '@/components/auth/EmailOtpVerificationCard';
 import { DotPattern } from '@/components/magicui/dot-pattern';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { BorderBeam } from '@/components/magicui/border-beam';
@@ -47,6 +48,7 @@ export default function FamilyRegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [otpStep, setOtpStep] = useState<{ maskedEmail: string; cooldown: number } | null>(null);
 
   useEffect(() => {
     fetch('/api/family/auth/register')
@@ -90,6 +92,15 @@ export default function FamilyRegisterPage() {
         throw new Error(data.error || 'Family registration failed.');
       }
 
+      if (data.step === 'OTP_REQUIRED') {
+        setSuccess(data.message || 'Verification OTP sent to your email.');
+        setOtpStep({
+          maskedEmail: data.maskedEmail || email,
+          cooldown: data.cooldownSeconds || 60,
+        });
+        return;
+      }
+
       setSuccess(data.message || 'Registration submitted! Redirecting to Family Dashboard...');
       setTimeout(() => {
         router.push(data.redirectTo || '/family/dashboard');
@@ -100,6 +111,50 @@ export default function FamilyRegisterPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleVerifyOtp = async (otp: string) => {
+    setError(null);
+    setSuccess(null);
+    setLoading(true);
+    try {
+      const res = await fetch('/api/family/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'VERIFY_OTP', otp }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'OTP verification failed.');
+      }
+      setSuccess(data.message || 'Email verified! Redirecting...');
+      window.dispatchEvent(new Event('bhatiya-auth-changed'));
+      setTimeout(() => {
+        router.push(data.redirectTo || '/family/dashboard');
+        router.refresh();
+      }, 700);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'OTP verification failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendOtp = async (): Promise<number> => {
+    setError(null);
+    setSuccess(null);
+    const res = await fetch('/api/family/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'RESEND_OTP' }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      setError(data.error || 'Failed to resend OTP.');
+      return 60;
+    }
+    setSuccess(data.message || 'New OTP sent to your email.');
+    return data.cooldownSeconds || 60;
   };
 
   return (
@@ -124,6 +179,20 @@ export default function FamilyRegisterPage() {
             </p>
           </div>
 
+          {otpStep ? (
+            <EmailOtpVerificationCard
+              maskedEmail={otpStep.maskedEmail}
+              initialCooldown={otpStep.cooldown}
+              title="Verify Family Email"
+              subtitle="Enter the 6-digit OTP sent to your registered email address to activate your Family Member account."
+              onVerify={handleVerifyOtp}
+              onResend={handleResendOtp}
+              error={error}
+              success={success}
+              loading={loading}
+            />
+          ) : (
+          <>
           {error && (
             <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -180,13 +249,14 @@ export default function FamilyRegisterPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="fam-email" className="block text-xs font-bold text-[#142B4A] dark:text-white mb-1">
-                  Email (Optional)
+                  Email Address *
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     id="fam-email"
                     type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
@@ -371,6 +441,8 @@ export default function FamilyRegisterPage() {
               Family Member Login
             </Link>
           </p>
+          </>
+          )}
         </div>
       </BlurFade>
     </div>

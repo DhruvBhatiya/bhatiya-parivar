@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Poppins, Playfair_Display, Noto_Sans_Gujarati } from 'next/font/google';
+import { Poppins, Inter, Playfair_Display, Noto_Sans_Gujarati } from 'next/font/google';
 import './globals.css';
 import PublicLayout from '@/components/layout/PublicLayout';
 import LanguageProviderServer from '@/i18n/LanguageProviderServer';
 import { ToastProvider } from '@/components/Toast';
+import { AuthProvider } from '@/components/auth/AuthProvider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const poppins = Poppins({
   variable: '--font-poppins',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
+});
+
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
 });
 
 const playfair = Playfair_Display({
@@ -85,12 +92,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable} ${notoGujarati.variable} antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${playfair.variable} ${notoGujarati.variable} antialiased`}>
       <body className="min-h-screen flex flex-col bg-background text-text-primary selection:bg-primary/20 selection:text-primary">
         <ToastProvider>
           <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <LanguageProviderServer>
-              <PublicLayout>{children}</PublicLayout>
+              <AuthProvider>
+                <PublicLayout>{children}</PublicLayout>
+              </AuthProvider>
             </LanguageProviderServer>
           </Suspense>
         </ToastProvider>

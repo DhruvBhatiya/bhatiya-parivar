@@ -25,6 +25,7 @@ import { BorderBeam } from '@/components/magicui/border-beam';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { NumberTicker } from '@/components/magicui/number-ticker';
 import { ShimmerLink } from '@/components/magicui/shimmer-button';
+import PageSection from '@/components/layout/PageSection';
 
 export const metadata: Metadata = {
   title: 'Yuva Committee | Bhatiya Parivar',
@@ -46,8 +47,8 @@ export default async function YuvaCommitteePage() {
   const activeLeaders = members.slice(0, 4);
 
   return (
-    <div className="min-h-screen py-10 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-16 sm:space-y-24">
+    <div className="min-h-screen w-full">
+      <PageSection index={0}>
         {/* Hero Section */}
         <BlurFade inView>
         <div className="relative rounded-3xl overflow-hidden border border-border bg-gradient-to-br from-[#FAF8F2] via-white to-[#E8EDF3]/50 dark:from-[#112238] dark:via-[#142B4A] dark:to-[#0A1524] p-8 sm:p-12 lg:p-16 text-center space-y-6 shadow-sm">
@@ -121,7 +122,9 @@ export default async function YuvaCommitteePage() {
           </div>
         </div>
         </BlurFade>
+      </PageSection>
 
+      <PageSection index={1}>
         {/* Vision & Mission Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <MagicCard className="p-8 space-y-4">
@@ -154,7 +157,9 @@ export default async function YuvaCommitteePage() {
             </p>
           </MagicCard>
         </div>
+      </PageSection>
 
+      <PageSection index={2}>
         {/* Committee Activities */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -197,7 +202,9 @@ export default async function YuvaCommitteePage() {
             ))}
           </div>
         </div>
+      </PageSection>
 
+      <PageSection index={3}>
         {/* Featured Committee Members */}
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -257,7 +264,9 @@ export default async function YuvaCommitteePage() {
             </div>
           )}
         </div>
+      </PageSection>
 
+      <PageSection index={4} noBorder>
         {/* Join CTA Banner */}
         <div className="rounded-3xl border border-border bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 text-white p-8 sm:p-12 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
@@ -281,7 +290,7 @@ export default async function YuvaCommitteePage() {
             </Link>
           </div>
         </div>
-      </div>
+      </PageSection>
     </div>
   );
 }

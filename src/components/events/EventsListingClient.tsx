@@ -19,6 +19,7 @@ import { MagicCard } from '@/components/magicui/magic-card';
 import { BorderBeam } from '@/components/magicui/border-beam';
 import { NumberTicker } from '@/components/magicui/number-ticker';
 import { DotPattern } from '@/components/magicui/dot-pattern';
+import PageSection from '@/components/layout/PageSection';
 
 interface EventsListingClientProps {
   initialEvents: EventItem[];
@@ -91,8 +92,8 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
   };
 
   return (
-    <div className="py-10 sm:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+    <div className="w-full">
+      <PageSection index={0}>
         {/* Header Hero Section */}
         <BlurFade inView>
         <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-surface/90 backdrop-blur-md p-8 sm:p-12 shadow-sm">
@@ -204,7 +205,9 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
             )}
           </div>
         </div>
+      </PageSection>
 
+      <PageSection index={1} noBorder>
         {/* Event Cards Grid */}
         {displayedEvents.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -357,7 +360,7 @@ export default function EventsListingClient({ initialEvents }: EventsListingClie
             </button>
           </div>
         )}
-      </div>
+      </PageSection>
     </div>
   );
 }

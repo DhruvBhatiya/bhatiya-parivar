@@ -74,6 +74,66 @@
         "Youth",
         "Felicitation"
       ]
+    },
+    {
+      "id": "photo-test-001",
+      "title": "Test Gallery Photo 1 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional gallery photo #1 for QA testing.",
+      "url": "/icon.svg",
+      "category": "Cultural",
+      "tags": [
+        "TEST_DATA",
+        "Cultural"
+      ],
+      "uploadedAt": "2026-01-01T10:10:00Z"
+    },
+    {
+      "id": "photo-test-002",
+      "title": "Test Gallery Photo 2 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional gallery photo #2 for QA testing.",
+      "url": "/icon.svg",
+      "category": "Festival",
+      "tags": [
+        "TEST_DATA",
+        "Festival"
+      ],
+      "uploadedAt": "2026-02-01T10:10:00Z"
+    },
+    {
+      "id": "photo-test-003",
+      "title": "Test Gallery Photo 3 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional gallery photo #3 for QA testing.",
+      "url": "/icon.svg",
+      "category": "Social",
+      "tags": [
+        "TEST_DATA",
+        "Social"
+      ],
+      "uploadedAt": "2026-03-01T10:10:00Z"
+    },
+    {
+      "id": "photo-test-004",
+      "title": "Test Gallery Photo 4 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional gallery photo #4 for QA testing.",
+      "url": "/icon.svg",
+      "category": "Youth",
+      "tags": [
+        "TEST_DATA",
+        "Youth"
+      ],
+      "uploadedAt": "2026-04-01T10:10:00Z"
+    },
+    {
+      "id": "photo-test-005",
+      "title": "Test Gallery Photo 5 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional gallery photo #5 for QA testing.",
+      "url": "/icon.svg",
+      "category": "Religious",
+      "tags": [
+        "TEST_DATA",
+        "Religious"
+      ],
+      "uploadedAt": "2026-05-01T10:10:00Z"
     }
   ],
   "events": [
@@ -132,6 +192,71 @@
       "category": "Festival",
       "createdAt": "2025-10-05T09:00:00Z",
       "updatedAt": "2025-10-05T09:00:00Z"
+    },
+    {
+      "id": "evt-test-001",
+      "slug": "test-data-event-1",
+      "title": "Test Parivar Gathering 1 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional community event #1 created for end-to-end QA testing.",
+      "eventDate": "2026-01-15",
+      "location": "Test Community Hall 1, Gujarat",
+      "coverImage": "/icon.svg",
+      "status": "published",
+      "category": "Cultural",
+      "createdAt": "2026-01-01T10:00:00Z",
+      "updatedAt": "2026-01-01T10:00:00Z"
+    },
+    {
+      "id": "evt-test-002",
+      "slug": "test-data-event-2",
+      "title": "Test Parivar Gathering 2 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional community event #2 created for end-to-end QA testing.",
+      "eventDate": "2026-02-15",
+      "location": "Test Community Hall 2, Gujarat",
+      "coverImage": "/icon.svg",
+      "status": "published",
+      "category": "Festival",
+      "createdAt": "2026-02-01T10:00:00Z",
+      "updatedAt": "2026-02-01T10:00:00Z"
+    },
+    {
+      "id": "evt-test-003",
+      "slug": "test-data-event-3",
+      "title": "Test Parivar Gathering 3 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional community event #3 created for end-to-end QA testing.",
+      "eventDate": "2026-03-15",
+      "location": "Test Community Hall 3, Gujarat",
+      "coverImage": "/icon.svg",
+      "status": "published",
+      "category": "Social",
+      "createdAt": "2026-03-01T10:00:00Z",
+      "updatedAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "id": "evt-test-004",
+      "slug": "test-data-event-4",
+      "title": "Test Parivar Gathering 4 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional community event #4 created for end-to-end QA testing.",
+      "eventDate": "2026-04-15",
+      "location": "Test Community Hall 4, Gujarat",
+      "coverImage": "/icon.svg",
+      "status": "published",
+      "category": "Youth",
+      "createdAt": "2026-04-01T10:00:00Z",
+      "updatedAt": "2026-04-01T10:00:00Z"
+    },
+    {
+      "id": "evt-test-005",
+      "slug": "test-data-event-5",
+      "title": "Test Parivar Gathering 5 (TEST_DATA)",
+      "description": "[TEST_DATA] Fictional community event #5 created for end-to-end QA testing.",
+      "eventDate": "2026-05-15",
+      "location": "Test Community Hall 5, Gujarat",
+      "coverImage": "/icon.svg",
+      "status": "draft",
+      "category": "Religious",
+      "createdAt": "2026-05-01T10:00:00Z",
+      "updatedAt": "2026-05-01T10:00:00Z"
     }
   ],
   "eventMedia": [
@@ -232,6 +357,46 @@
       "mimeType": "image/avif",
       "title": "pint-ae-validator-preview",
       "createdAt": "2026-11-05T09:47:31.181Z"
+    },
+    {
+      "id": "media-test-001",
+      "eventId": "evt-test-001",
+      "type": "image",
+      "url": "/icon.svg",
+      "caption": "[TEST_DATA] Event 1 test media caption",
+      "createdAt": "2026-01-01T10:05:00Z"
+    },
+    {
+      "id": "media-test-002",
+      "eventId": "evt-test-002",
+      "type": "image",
+      "url": "/icon.svg",
+      "caption": "[TEST_DATA] Event 2 test media caption",
+      "createdAt": "2026-02-01T10:05:00Z"
+    },
+    {
+      "id": "media-test-003",
+      "eventId": "evt-test-003",
+      "type": "image",
+      "url": "/icon.svg",
+      "caption": "[TEST_DATA] Event 3 test media caption",
+      "createdAt": "2026-03-01T10:05:00Z"
+    },
+    {
+      "id": "media-test-004",
+      "eventId": "evt-test-004",
+      "type": "image",
+      "url": "/icon.svg",
+      "caption": "[TEST_DATA] Event 4 test media caption",
+      "createdAt": "2026-04-01T10:05:00Z"
+    },
+    {
+      "id": "media-test-005",
+      "eventId": "evt-test-005",
+      "type": "image",
+      "url": "/icon.svg",
+      "caption": "[TEST_DATA] Event 5 test media caption",
+      "createdAt": "2026-05-01T10:05:00Z"
     }
   ],
   "settings": {
